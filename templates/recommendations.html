@@ -1,0 +1,1623 @@
+{% extends "base.html" %}
+
+{% block title %}Internship Recommendations - NAVIGATE.AI{% endblock %}
+
+{% block body_class %}recommendations-page{% endblock %}
+
+{% block content %}
+<div class="recommendations-container">
+    <!-- Page Header -->
+    <section class="page-header" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--info) 100%); color: var(--white); padding: var(--space-12) 0;">
+        <div class="container">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 data-translate="recommendations.title" style="color: var(--white); margin-bottom: var(--space-3);">Internship Recommendations</h1>
+                    <p style="color: rgba(255,255,255,0.9);">
+                        Personalized internship recommendations based on your translated skills
+                    </p>
+                </div>
+                <div class="header-actions" style="display: flex; gap: var(--space-3);">
+                    <button class="btn btn-secondary" onclick="refreshRecommendations()" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: var(--white);">
+                        🔄 Refresh
+                    </button>
+                    <button class="btn btn-accent" onclick="toggleSkillGaps()" style="background: var(--warning); border-color: var(--warning); color: var(--white);">
+                        📚 Skill Gaps
+                    </button>
+                    <button class="btn btn-accent" onclick="toggleCareerRoadmap()" style="background: var(--success); border-color: var(--success); color: var(--white);">
+                        🛤️ Career Path
+                    </button>
+                    <button class="btn btn-accent" onclick="toggleAIMentor()" style="background: var(--info); border-color: var(--info); color: var(--white);">
+                        🤖 AI Mentor
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeToggleSections()" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: var(--white); display: none;" id="close-sections-btn">
+                        ❌ Close
+                    </button>
+                    <button class="btn btn-primary" onclick="sendAllRecommendations()" style="background: var(--primary-blue); border-color: var(--primary-blue); color: var(--white);">
+                        📱 Send via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters and Search -->
+    <section class="filters-section" style="padding: var(--space-12) 0; background: linear-gradient(135deg, var(--gray-50) 0%, var(--info-light) 100%);">
+        <div class="container">
+            <div class="card" style="border: 1px solid var(--primary-blue); box-shadow: var(--shadow-lg);">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--info) 100%); color: var(--white);">
+                    <h3 style="margin-bottom: 0;">🔍 Filter Internships</h3>
+                </div>
+                <div class="card-body" style="padding: var(--space-8);">
+                    <div class="grid grid-cols-lg-4 gap-6">
+                        <div>
+                            <label class="form-label" style="color: var(--gray-700); font-weight: 600;">Location & Radius</label>
+                            <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+                                <select id="location-filter" class="form-input" style="border: 1px solid var(--gray-300); border-radius: var(--radius-md);">
+                                    <option value="">All Locations</option></div>
+                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                <option value="Assam">Assam</option>
+                                <option value="Bihar">Bihar</option>
+                                <option value="Chhattisgarh">Chhattisgarh</option>
+                                <option value="Goa">Goa</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Haryana">Haryana</option>
+                                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                <option value="Jharkhand">Jharkhand</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Kerala">Kerala</option>
+                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Manipur">Manipur</option>
+                                <option value="Meghalaya">Meghalaya</option>
+                                <option value="Mizoram">Mizoram</option>
+                                <option value="Nagaland">Nagaland</option>
+                                <option value="Odisha">Odisha</option>
+                                <option value="Punjab">Punjab</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Sikkim">Sikkim</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Telangana">Telangana</option>
+                                <option value="Tripura">Tripura</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Uttarakhand">Uttarakhand</option>
+                                <option value="West Bengal">West Bengal</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                <option value="Ladakh">Ladakh</option>
+                                <option value="Chandigarh">Chandigarh</option>
+                                <option value="Dadra and Nagar Haveli">Dadra and Nagar Haveli</option>
+                                <option value="Daman and Diu">Daman and Diu</option>
+                                <option value="Lakshadweep">Lakshadweep</option>
+                                <option value="Puducherry">Puducherry</option>
+                                <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label" style="color: var(--gray-700); font-weight: 600;">Category</label>
+                            <select id="category-filter" class="form-input" style="border: 1px solid var(--gray-300); border-radius: var(--radius-md);">
+                                <option value="">All Categories</option>
+                                <option value="Agriculture">Agriculture</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Sales">Sales & Marketing</option>
+                                <option value="Construction">Construction</option>
+                                <option value="Handicrafts">Arts & Crafts</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label" style="color: var(--gray-700); font-weight: 600;">Minimum Compatibility</label>
+                            <select id="compatibility-filter" class="form-input" style="border: 1px solid var(--gray-300); border-radius: var(--radius-md);">
+                                <option value="0">Any Match</option>
+                                <option value="50">50%+ Match</option>
+                                <option value="70">70%+ Match</option>
+                                <option value="80">80%+ Match</option>
+                                <option value="90">90%+ Match</option>
+                            </select>
+                        </div>
+
+                        <div style="display: flex; align-items: end; gap: var(--space-2);">
+                            <button class="btn btn-primary" onclick="applyFilters()" style="flex: 1; background: var(--success); border-color: var(--success);">
+                                🔍 Apply Filters
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearFilters()" style="background: var(--gray-500); border-color: var(--gray-500); color: var(--white);">
+                                🔄 Clear
+                            </button>
+                            <button class="btn btn-accent" onclick="toggleMapView()" style="background: var(--primary-blue); border-color: var(--primary-blue); color: var(--white);">
+                                🗺️ Map View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Status -->
+    <section class="filter-status-section" style="padding: var(--space-4) 0; background: var(--info-light); display: none;" id="filter-status">
+        <div class="container">
+            <div class="alert" style="background: var(--info); color: var(--white); border: none; margin: 0;">
+                <span id="filter-status-text">Filters applied</span>
+                <button onclick="clearFilters()" style="background: none; border: none; color: var(--white); font-size: 1.2rem; float: right; cursor: pointer;">×</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill Gap Analysis -->
+    <section class="skill-gap-section" style="padding: var(--space-8) 0; background: var(--warning-light); display: none;" id="skill-gap-section">
+        <div class="container">
+            <div class="card" style="border: 1px solid var(--warning); box-shadow: var(--shadow-lg);">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--warning) 0%, #FFA726 100%); color: var(--white);">
+                    <h3 style="margin-bottom: 0;">📚 Skill Gap Analysis & Learning Resources</h3>
+                </div>
+                <div class="card-body" style="padding: var(--space-6);">
+                    <div id="skill-gaps-list">
+                        <!-- Skill gaps will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Career Roadmap -->
+    <section class="career-roadmap-section" style="padding: var(--space-8) 0; background: var(--success-light); display: none;" id="career-roadmap-section">
+        <div class="container">
+            <div class="card" style="border: 1px solid var(--success); box-shadow: var(--shadow-lg);">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--success) 0%, #66BB6A 100%); color: var(--white);">
+                    <h3 style="margin-bottom: 0;">🛤️ AI-Generated Career Roadmap</h3>
+                </div>
+                <div class="card-body" style="padding: var(--space-6);">
+                    <div id="career-roadmap-content">
+                        <!-- Career roadmap will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Mentor Chat -->
+    <section class="ai-mentor-section" style="padding: var(--space-8) 0; background: var(--info-light); display: none;" id="ai-mentor-section">
+        <div class="container">
+            <div class="card" style="border: 1px solid var(--info); box-shadow: var(--shadow-lg);">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--info) 0%, #42A5F5 100%); color: var(--white);">
+                    <h3 style="margin-bottom: 0;">🤖 AI Mentor & Guidance</h3>
+                </div>
+                <div class="card-body" style="padding: var(--space-6);">
+                    <div id="mentor-chat-container" style="max-height: 400px; overflow-y: auto; border: 1px solid var(--gray-300); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); background: var(--white);">
+                        <div class="mentor-message" style="margin-bottom: var(--space-3); padding: var(--space-3); background: var(--info-light); border-radius: var(--radius-md);">
+                            <strong>AI Mentor:</strong> नमस्ते! मैं आपका personal career mentor हूं। मैं आपकी career growth, skill development, और internship guidance में help कर सकता हूं। आप क्या जानना चाहते हैं?
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: var(--space-2);">
+                        <input type="text" id="mentor-chat-input" placeholder="अपना सवाल यहां लिखें..." style="flex: 1; padding: var(--space-3); border: 1px solid var(--gray-300); border-radius: var(--radius-md);">
+                        <button onclick="sendMentorMessage()" style="padding: var(--space-3) var(--space-4); background: var(--info); color: var(--white); border: none; border-radius: var(--radius-md); cursor: pointer;">भेजें</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Summary -->
+    <section class="summary-section" style="padding: var(--space-12) 0; background: var(--white);">
+        <div class="container">
+            <div class="grid grid-cols-lg-4 grid-cols-md-2 gap-6">
+                <div class="summary-card card text-center" style="border: 1px solid var(--success); border-left: 4px solid var(--success); box-shadow: var(--shadow-md);">
+                    <div class="card-body" style="padding: var(--space-6);">
+                        <div class="summary-icon" style="font-size: 2rem; color: var(--success); margin-bottom: var(--space-3);">🎯</div>
+                        <div class="summary-value" id="total-matches" style="font-size: 1.5rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-2);">0</div>
+                        <div class="summary-label" style="color: var(--gray-600); font-weight: 600;">Total Matches</div>
+                    </div>
+                </div>
+
+                <div class="summary-card card text-center" style="border: 1px solid var(--warning); border-left: 4px solid var(--warning); box-shadow: var(--shadow-md);">
+                    <div class="card-body" style="padding: var(--space-6);">
+                        <div class="summary-icon" style="font-size: 2rem; color: var(--warning); margin-bottom: var(--space-3);">⭐</div>
+                        <div class="summary-value" id="avg-compatibility" style="font-size: 1.5rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-2);">0%</div>
+                        <div class="summary-label" style="color: var(--gray-600); font-weight: 600;">Avg Compatibility</div>
+                    </div>
+                </div>
+
+                <div class="summary-card card text-center" style="border: 1px solid var(--primary-blue); border-left: 4px solid var(--primary-blue); box-shadow: var(--shadow-md);">
+                    <div class="card-body" style="padding: var(--space-6);">
+                        <div class="summary-icon" style="font-size: 2rem; color: var(--primary-blue); margin-bottom: var(--space-3);">🏆</div>
+                        <div class="summary-value" id="top-match" style="font-size: 1.5rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-2);">0%</div>
+                        <div class="summary-label" style="color: var(--gray-600); font-weight: 600;">Best Match</div>
+                    </div>
+                </div>
+
+                <div class="summary-card card text-center" style="border: 1px solid var(--info); border-left: 4px solid var(--info); box-shadow: var(--shadow-md);">
+                    <div class="card-body" style="padding: var(--space-6);">
+                        <div class="summary-icon" style="font-size: 2rem; color: var(--info); margin-bottom: var(--space-3);">📍</div>
+                        <div class="summary-value" id="unique-locations" style="font-size: 1.5rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-2);">0</div>
+                        <div class="summary-label" style="color: var(--gray-600); font-weight: 600;">Locations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR Map View Section -->
+    <section class="map-view-section" style="padding: var(--space-8) 0; background: var(--white); display: none;" id="map-view-section">
+        <div class="container">
+            <div class="card" style="border: 1px solid var(--primary-blue); box-shadow: var(--shadow-lg);">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--info) 100%); color: var(--white);">
+                    <h3 style="margin-bottom: 0;">🗺️ Nearby Internships Map</h3>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div id="internship-map" style="height: 400px; width: 100%; position: relative; background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🗺️</div>
+                            <p style="color: var(--gray-600);">Interactive Map Loading...</p>
+                            <div id="map-internships" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem; text-align: left;">
+                                <!-- Map markers will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internship Recommendations -->
+    <section class="recommendations-list-section" style="padding: var(--space-12) 0; background: linear-gradient(135deg, var(--gray-50) 0%, var(--info-light) 100%);">
+        <div class="container">
+            <div id="recommendations-list">
+                <!-- Recommendations will be loaded here -->
+                <div class="loading-state text-center" style="padding: var(--space-12) 0;">
+                    <div class="spinner-lg" style="margin-bottom: var(--space-6);"></div>
+                    <p style="color: var(--gray-600); font-size: 1.125rem;">Loading personalized recommendations...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pagination -->
+    <section class="pagination-section" style="padding: var(--space-8) 0; background: var(--white);">
+        <div class="container">
+            <nav aria-label="Recommendations pagination">
+                <ul class="pagination justify-content-center" id="recommendations-pagination" style="display: flex; justify-content: center; gap: var(--space-2);">
+                    <!-- Pagination will be generated here -->
+                </ul>
+            </nav>
+        </div>
+    </section>
+</div>
+
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.recommendations-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.page-header {
+    background: linear-gradient(135deg, var(--light-earth) 0%, #E8F5E8 100%);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filters-section .card-body {
+    padding: 1.5rem;
+}
+
+.summary-card {
+    padding: 1.5rem;
+    border: none;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-2px);
+}
+
+.summary-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.summary-value {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: var(--primary-green);
+    margin-bottom: 0.25rem;
+}
+
+.summary-label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.recommendation-card {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.recommendation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.recommendation-info h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--primary-green);
+    font-size: 1.25rem;
+}
+
+.recommendation-company {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.recommendation-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.compatibility-badge {
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-lg);
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    min-width: 80px;
+}
+
+.compatibility-excellent {
+    background: var(--success-green);
+    color: white;
+}
+
+.compatibility-good {
+    background: var(--secondary-green);
+    color: white;
+}
+
+.compatibility-fair {
+    background: var(--warning-orange);
+    color: white;
+}
+
+.compatibility-poor {
+    background: var(--error-red);
+    color: white;
+}
+
+.recommendation-content {
+    padding: 1.5rem;
+}
+
+.recommendation-description {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.matched-skills {
+    margin-bottom: 1rem;
+}
+
+.matched-skills h5 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-green);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    background: var(--secondary-green);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.internship-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+}
+
+.detail-item {
+    text-align: center;
+}
+
+.detail-value {
+    font-weight: bold;
+    color: var(--primary-green);
+    margin-bottom: 0.25rem;
+}
+
+.detail-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.recommendation-actions {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-top: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.loading-state {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    margin: 2rem 0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.pagination {
+    margin: 0;
+}
+
+.page-link {
+    color: var(--primary-green);
+    border-color: #e0e0e0;
+    padding: 0.75rem 1rem;
+}
+
+.page-link:hover {
+    color: var(--primary-green);
+    background-color: var(--light-earth);
+    border-color: var(--secondary-green);
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.whatsapp-recommendations-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+}
+
+.whatsapp-recommendation-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: var(--border-radius);
+}
+
+.whatsapp-recommendation-item:hover {
+    background: #f8f9fa;
+}
+
+.whatsapp-recommendation-item input[type="checkbox"] {
+    margin: 0;
+}
+
+.whatsapp-recommendation-info {
+    flex: 1;
+}
+
+.whatsapp-recommendation-title {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.whatsapp-recommendation-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .page-header {
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .header-actions {
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .recommendation-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .recommendation-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .internship-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .recommendation-actions {
+        flex-direction: column;
+    }
+
+    .summary-card {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .internship-details {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-tags {
+        justify-content: center;
+    }
+
+    .filters-section .row {
+        flex-direction: column;
+    }
+
+    .filters-section .col-md-3 {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Animation for new recommendations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.recommendation-card.new {
+    animation: fadeInUp 0.5s ease-out;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentRecommendations = [];
+let currentPage = 1;
+const itemsPerPage = 5;
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize recommendations page
+    initializeRecommendations();
+
+    // Set up event listeners
+    setupEventListeners();
+});
+
+function initializeRecommendations() {
+    // Load recommendations
+    loadRecommendations();
+
+    console.log('Recommendations page initialized');
+}
+
+function setupEventListeners() {
+    // Filter change listeners
+    ['location-filter', 'category-filter', 'compatibility-filter'].forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.addEventListener('change', applyFilters);
+        }
+    });
+
+    // Modal functionality removed - no popups
+}
+
+function loadRecommendations() {
+    // Show loading state
+    showLoadingState();
+
+    // Fetch recommendations from API
+    fetch('/api/matches')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                currentRecommendations = data.matches;
+                renderRecommendations(currentRecommendations);
+                updateSummaryStats(currentRecommendations);
+            } else {
+                renderEmptyState('Failed to load recommendations: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading recommendations:', error);
+            renderEmptyState('Unable to load recommendations. Please try again.');
+        });
+}
+
+function showLoadingState() {
+    const container = document.getElementById('recommendations-list');
+    container.innerHTML = `
+        <div class="loading-state text-center py-5">
+            <div class="spinner-lg mb-3"></div>
+            <p>Loading personalized recommendations...</p>
+        </div>
+    `;
+}
+
+function renderRecommendations(recommendations) {
+    const container = document.getElementById('recommendations-list');
+
+    if (recommendations.length === 0) {
+        renderEmptyState();
+        return;
+    }
+
+    // Calculate pagination
+    const totalPages = Math.ceil(recommendations.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const paginatedItems = recommendations.slice(startIndex, endIndex);
+
+    // Render recommendations
+    container.innerHTML = paginatedItems.map(recommendation => 
+        renderRecommendationCard(recommendation)
+    ).join('');
+
+    // Render pagination
+    renderPagination(totalPages);
+}
+
+function renderRecommendationCard(recommendation) {
+    const compatibilityClass = getCompatibilityClass(recommendation.compatibility_score);
+
+    return `
+        <div class="recommendation-card">
+            <div class="recommendation-header">
+                <div class="recommendation-info">
+                    <h3>${recommendation.title}</h3>
+                    <div class="recommendation-company">${recommendation.company}</div>
+                    <div class="recommendation-meta">
+                        <div class="meta-item">
+                            <span>📍</span>
+                            <span>${recommendation.location}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>⏰</span>
+                            <span>${recommendation.duration_months} months</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>💰</span>
+                            <span>₹${recommendation.stipend}/month</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="compatibility-badge ${compatibilityClass}">
+                    ${recommendation.compatibility_score}%
+                </div>
+            </div>
+
+            <div class="recommendation-content">
+                <div class="recommendation-description">
+                    ${recommendation.description || 'No description available.'}
+                </div>
+
+                <div class="matched-skills">
+                    <h5>🎯 Matched Skills</h5>
+                    <div class="skill-tags">
+                        ${recommendation.matched_skills.map(skill => 
+                            `<span class="skill-tag">${skill.translated_skill}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+
+                <div class="internship-details">
+                    <div class="detail-item">
+                        <div class="detail-value">${recommendation.duration_months}</div>
+                        <div class="detail-label" data-translate="recommendations.duration">Duration (months)</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value">₹${recommendation.stipend}</div>
+                        <div class="detail-label" data-translate="recommendations.stipend">Monthly Stipend</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value">${recommendation.location}</div>
+                        <div class="detail-label" data-translate="recommendations.location">Location</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value">${recommendation.compatibility_score}%</div>
+                        <div class="detail-label" data-translate="recommendations.compatibility">Compatibility</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendation-actions">
+                <button class="btn btn-primary" onclick="applyToInternship(${recommendation.internship_id})">
+                    📝 <span data-translate="recommendations.apply">Apply Now</span>
+                </button>
+                <button class="btn btn-secondary" onclick="viewInternshipDetails(${recommendation.internship_id})">
+                    👁️ <span data-translate="recommendations.viewDetails">View Details</span>
+                </button>
+                <button class="btn btn-accent" onclick="shareInternship(${recommendation.internship_id})">
+                    📤 Share
+                </button>
+                <button class="btn btn-outline" onclick="saveForLater(${recommendation.internship_id})">
+                    🔖 Save
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+function getCompatibilityClass(score) {
+    if (score >= 90) return 'compatibility-excellent';
+    if (score >= 75) return 'compatibility-good';
+    if (score >= 60) return 'compatibility-fair';
+    return 'compatibility-poor';
+}
+
+function renderEmptyState(message = null) {
+    const container = document.getElementById('recommendations-list');
+
+    const defaultMessage = `
+        <div class="empty-state">
+            <div class="empty-state-icon">🎯</div>
+            <h3 data-translate="recommendations.noMatches">No matches found</h3>
+            <p class="text-muted" data-translate="recommendations.improveMatches">
+                Add more skills to get better matches or adjust your filters.
+            </p>
+            <div class="mt-3">
+                <a href="{{ url_for('skills_input') }}" class="btn btn-primary">
+                    🎤 Record More Skills
+                </a>
+                <button class="btn btn-secondary" onclick="clearFilters()">
+                    🔄 Clear Filters
+                </button>
+            </div>
+        </div>
+    `;
+
+    if (message) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">⚠️</div>
+                <h3>Error</h3>
+                <p class="text-muted">${message}</p>
+                <button class="btn btn-primary" onclick="loadRecommendations()">
+                    🔄 Try Again
+                </button>
+            </div>
+        `;
+    } else {
+        container.innerHTML = defaultMessage;
+    }
+}
+
+function renderPagination(totalPages) {
+    const paginationContainer = document.getElementById('recommendations-pagination');
+
+    if (totalPages <= 1) {
+        paginationContainer.innerHTML = '';
+        return;
+    }
+
+    let paginationHTML = '';
+
+    // Previous button
+    if (currentPage > 1) {
+        paginationHTML += `
+            <li class="page-item">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Previous</a>
+            </li>
+        `;
+    }
+
+    // Page numbers
+    for (let i = 1; i <= totalPages; i++) {
+        const activeClass = i === currentPage ? 'active' : '';
+        paginationHTML += `
+            <li class="page-item ${activeClass}">
+                <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+            </li>
+        `;
+    }
+
+    // Next button
+    if (currentPage < totalPages) {
+        paginationHTML += `
+            <li class="page-item">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+            </li>
+        `;
+    }
+
+    paginationContainer.innerHTML = paginationHTML;
+}
+
+function changePage(page) {
+    currentPage = page;
+    renderRecommendations(currentRecommendations);
+
+    // Scroll to top of recommendations
+    document.getElementById('recommendations-list').scrollIntoView({ 
+        behavior: 'smooth' 
+    });
+}
+
+function updateSummaryStats(recommendations) {
+    if (recommendations.length === 0) {
+        document.getElementById('total-matches').textContent = '0';
+        document.getElementById('avg-compatibility').textContent = '0%';
+        document.getElementById('top-match').textContent = '0%';
+        document.getElementById('unique-locations').textContent = '0';
+        return;
+    }
+
+    const totalMatches = recommendations.length;
+    const avgCompatibility = Math.round(
+        recommendations.reduce((sum, rec) => sum + rec.compatibility_score, 0) / totalMatches
+    );
+    const topMatch = Math.max(...recommendations.map(rec => rec.compatibility_score));
+    const uniqueLocations = new Set(recommendations.map(rec => rec.location)).size;
+
+    // Animate the updates
+    if (window.skillBridgeApp && window.skillBridgeApp.chartUtils) {
+        window.skillBridgeApp.chartUtils.createAnimatedCounter('#total-matches', totalMatches);
+        window.skillBridgeApp.chartUtils.createAnimatedCounter('#avg-compatibility', avgCompatibility, 2000, '%');
+        window.skillBridgeApp.chartUtils.createAnimatedCounter('#top-match', topMatch, 2000, '%');
+        window.skillBridgeApp.chartUtils.createAnimatedCounter('#unique-locations', uniqueLocations);
+    } else {
+        document.getElementById('total-matches').textContent = totalMatches;
+        document.getElementById('avg-compatibility').textContent = avgCompatibility + '%';
+        document.getElementById('top-match').textContent = topMatch + '%';
+        document.getElementById('unique-locations').textContent = uniqueLocations;
+    }
+}
+
+function applyFilters() {
+    const locationFilter = document.getElementById('location-filter').value;
+    const categoryFilter = document.getElementById('category-filter').value;
+    const compatibilityFilter = document.getElementById('compatibility-filter').value;
+
+    console.log('Applying filters:', { locationFilter, categoryFilter, compatibilityFilter });
+
+    // Build URL with filter parameters
+    let filterUrl = '/api/matches?';
+    const filterParams = [];
+    
+    if (locationFilter) {
+        filterParams.push(`location=${encodeURIComponent(locationFilter)}`);
+    }
+    if (categoryFilter) {
+        filterParams.push(`category=${encodeURIComponent(categoryFilter)}`);
+    }
+    if (compatibilityFilter && compatibilityFilter > 0) {
+        filterParams.push(`min_compatibility=${compatibilityFilter}`);
+    }
+    
+    if (filterParams.length > 0) {
+        filterUrl += filterParams.join('&');
+    } else {
+        filterUrl = '/api/matches';
+    }
+
+    // Show loading state
+    showLoadingState();
+
+    // Fetch filtered results from API
+    fetch(filterUrl)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                currentRecommendations = data.matches;
+                
+                // Show filter status if any filters are applied
+                const hasFilters = locationFilter || categoryFilter || (compatibilityFilter && compatibilityFilter > 0);
+                const statusSection = document.getElementById('filter-status');
+                const statusText = document.getElementById('filter-status-text');
+                
+                if (hasFilters) {
+                    let filterText = 'Filters applied: ';
+                    const activeFilters = [];
+                    
+                    if (locationFilter) activeFilters.push(`Location: ${locationFilter}`);
+                    if (categoryFilter) activeFilters.push(`Category: ${categoryFilter}`);
+                    if (compatibilityFilter > 0) activeFilters.push(`Min Compatibility: ${compatibilityFilter}%`);
+                    
+                    filterText += activeFilters.join(', ');
+                    statusText.textContent = filterText + ` (${data.matches.length} results)`;
+                    statusSection.style.display = 'block';
+                } else {
+                    statusSection.style.display = 'none';
+                }
+
+                // Reset to first page
+                currentPage = 1;
+
+                // Render filtered results
+                renderRecommendations(currentRecommendations);
+                updateSummaryStats(currentRecommendations);
+                
+                console.log(`Applied filters successfully: ${data.matches.length} results found`);
+            } else {
+                renderEmptyState('Failed to apply filters: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error applying filters:', error);
+            renderEmptyState('Unable to apply filters. Please try again.');
+        });
+}
+
+function clearFilters() {
+    document.getElementById('location-filter').value = '';
+    document.getElementById('category-filter').value = '';
+    document.getElementById('compatibility-filter').value = '0';
+
+    // Hide filter status
+    document.getElementById('filter-status').style.display = 'none';
+
+    currentPage = 1;
+    renderRecommendations(currentRecommendations);
+    updateSummaryStats(currentRecommendations);
+}
+
+function refreshRecommendations() {
+    console.log('Refreshing recommendations...');
+    loadRecommendations();
+}
+
+function applyToInternship(internshipId) {
+    // Redirect to PM Internship Scheme portal
+    console.log('Redirecting to PM Internship portal for internship:', internshipId);
+    window.open('https://pminternship.mca.gov.in/login/', '_blank');
+}
+
+function viewInternshipDetails(internshipId) {
+    const recommendation = currentRecommendations.find(rec => rec.internship_id === internshipId);
+
+    if (recommendation && window.skillBridgeApp) {
+        const detailsHTML = `
+            <div class="internship-details-modal">
+                <h4>${recommendation.title}</h4>
+                <p><strong>Company:</strong> ${recommendation.company}</p>
+                <p><strong>Location:</strong> ${recommendation.location}</p>
+                <p><strong>Duration:</strong> ${recommendation.duration_months} months</p>
+                <p><strong>Stipend:</strong> ₹${recommendation.stipend}/month</p>
+                <p><strong>Description:</strong></p>
+                <p>${recommendation.description || 'No detailed description available.'}</p>
+
+                <h5>Required Skills:</h5>
+                <div class="skill-tags">
+                    ${recommendation.matched_skills.map(skill => 
+                        `<span class="skill-tag">${skill.translated_skill}</span>`
+                    ).join('')}
+                </div>
+            </div>
+        `;
+
+        window.skillBridgeApp.showModal('Internship Details', detailsHTML);
+    }
+}
+
+function shareInternship(internshipId) {
+    const recommendation = currentRecommendations.find(rec => rec.internship_id === internshipId);
+
+    if (recommendation) {
+        const message = `🎯 Found a great internship opportunity!
+
+${recommendation.title} at ${recommendation.company}
+📍 Location: ${recommendation.location}
+💰 Stipend: ₹${recommendation.stipend}/month
+⏰ Duration: ${recommendation.duration_months} months
+🎯 My compatibility: ${recommendation.compatibility_score}%
+
+Check out NAVIGATE.AI for AI-powered skill matching: ${window.location.origin}`;
+
+        if (navigator.share) {
+            navigator.share({
+                title: recommendation.title,
+                text: message,
+                url: window.location.href
+            });
+        } else {
+            // Fallback to WhatsApp
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    }
+}
+
+function saveForLater(internshipId) {
+    // Save internship to local storage or user preferences
+    let savedInternships = JSON.parse(localStorage.getItem('saved_internships') || '[]');
+
+    if (!savedInternships.includes(internshipId)) {
+        savedInternships.push(internshipId);
+        localStorage.setItem('saved_internships', JSON.stringify(savedInternships));
+
+        if (window.skillBridgeApp) {
+            window.skillBridgeApp.showAlert('Internship saved for later!', 'success');
+        }
+    } else {
+        if (window.skillBridgeApp) {
+            window.skillBridgeApp.showAlert('Internship already saved', 'info');
+        }
+    }
+}
+
+function sendAllRecommendations() {
+    if (currentRecommendations.length === 0) {
+        console.log('No recommendations to send');
+        return;
+    }
+
+    // Direct WhatsApp sharing without modal
+    let message = `🌾 NAVIGATE.AI Internship Recommendations:\n\n`;
+
+    currentRecommendations.slice(0, 5).forEach((rec, index) => {
+        message += `${index + 1}. 📋 ${rec.title}\n`;
+        message += `🏢 ${rec.company}\n`;
+        message += `📍 ${rec.location}\n`;
+        message += `💰 ₹${rec.stipend}/month\n`;
+        message += `⏰ ${rec.duration_months} months\n`;
+        message += `🎯 ${rec.compatibility_score}% compatibility\n\n`;
+    });
+
+    message += `Transform your skills with NAVIGATE.AI: ${window.location.origin}`;
+
+    // Open WhatsApp directly
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+}
+
+// New feature toggle functions - Only show one section at a time
+function hideAllToggleSections() {
+    const sections = [
+        'map-view-section',
+        'skill-gap-section', 
+        'career-roadmap-section',
+        'ai-mentor-section'
+    ];
+    
+    sections.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.style.display = 'none';
+        }
+    });
+}
+
+function closeToggleSections() {
+    hideAllToggleSections();
+    hideCloseButton();
+    // Scroll back to recommendations
+    document.getElementById('recommendations-list').scrollIntoView({ 
+        behavior: 'smooth' 
+    });
+}
+
+function showCloseButton() {
+    const closeBtn = document.getElementById('close-sections-btn');
+    if (closeBtn) {
+        closeBtn.style.display = 'inline-block';
+    }
+}
+
+function hideCloseButton() {
+    const closeBtn = document.getElementById('close-sections-btn');
+    if (closeBtn) {
+        closeBtn.style.display = 'none';
+    }
+}
+
+function toggleMapView() {
+    hideAllToggleSections();
+    const mapSection = document.getElementById('map-view-section');
+    mapSection.style.display = 'block';
+    showCloseButton();
+    loadMapView();
+    
+    // Scroll to the section
+    mapSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleSkillGaps() {
+    hideAllToggleSections();
+    const gapSection = document.getElementById('skill-gap-section');
+    gapSection.style.display = 'block';
+    showCloseButton();
+    loadSkillGaps();
+    
+    // Scroll to the section
+    gapSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleCareerRoadmap() {
+    hideAllToggleSections();
+    const roadmapSection = document.getElementById('career-roadmap-section');
+    roadmapSection.style.display = 'block';
+    showCloseButton();
+    loadCareerRoadmap();
+    
+    // Scroll to the section
+    roadmapSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleAIMentor() {
+    hideAllToggleSections();
+    const mentorSection = document.getElementById('ai-mentor-section');
+    mentorSection.style.display = 'block';
+    showCloseButton();
+    
+    // Scroll to the section
+    mentorSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+function loadMapView() {
+    const mapContainer = document.getElementById('map-internships');
+    
+    // Get selected location from filter
+    const locationFilter = document.getElementById('location-filter').value;
+    
+    if (locationFilter) {
+        // Load internships for specific location
+        fetch(`/api/matches?location=${encodeURIComponent(locationFilter)}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.matches.length > 0) {
+                    const locationInternships = data.matches.slice(0, 8);
+                    mapContainer.innerHTML = `
+                        <div style="margin-bottom: var(--space-4); text-align: center;">
+                            <h4 style="color: var(--primary-blue); margin-bottom: var(--space-2);">
+                                📍 Internships in ${locationFilter}
+                            </h4>
+                            <p style="color: var(--gray-600); font-size: 0.875rem;">
+                                Found ${data.matches.length} opportunities in this location
+                            </p>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-3);">
+                            ${locationInternships.map(rec => `
+                                <div style="background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-sm); transition: transform 0.2s ease;">
+                                    <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3);">
+                                        <span style="font-size: 1.5rem;">📍</span>
+                                        <div style="flex: 1;">
+                                            <strong style="color: var(--primary-blue); font-size: 1rem;">${rec.title}</strong><br>
+                                            <small style="color: var(--gray-600);">${rec.company}</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="background: var(--gray-50); border-radius: var(--radius); padding: var(--space-2); margin-bottom: var(--space-3);">
+                                        <div style="font-size: 0.875rem; color: var(--gray-600); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+                                            <div>💰 ₹${rec.stipend}/month</div>
+                                            <div>⏰ ${rec.duration_months} months</div>
+                                            <div>🎯 ${rec.compatibility_score}% match</div>
+                                            <div>📂 ${rec.category}</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: flex; gap: var(--space-2);">
+                                        <button class="btn btn-sm btn-primary" onclick="applyToInternship(${rec.internship_id})" style="flex: 1; font-size: 0.875rem;">
+                                            📝 Apply Now
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" onclick="viewInternshipDetails(${rec.internship_id})" style="font-size: 0.875rem;">
+                                            👁️
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    mapContainer.innerHTML = `
+                        <div style="text-align: center; padding: var(--space-8);">
+                            <div style="font-size: 3rem; margin-bottom: var(--space-3); opacity: 0.5;">🗺️</div>
+                            <h4 style="margin-bottom: var(--space-2);">No internships found in ${locationFilter}</h4>
+                            <p style="color: var(--gray-600);">Try selecting a different location or clear the location filter.</p>
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error loading map view:', error);
+                mapContainer.innerHTML = `
+                    <div style="text-align: center; padding: var(--space-8);">
+                        <div style="font-size: 3rem; margin-bottom: var(--space-3);">⚠️</div>
+                        <h4 style="margin-bottom: var(--space-2);">Error loading map</h4>
+                        <p style="color: var(--gray-600);">Please try again later.</p>
+                    </div>
+                `;
+            });
+    } else if (currentRecommendations.length > 0) {
+        // Show current recommendations if no specific location selected
+        mapContainer.innerHTML = `
+            <div style="margin-bottom: var(--space-4); text-align: center;">
+                <h4 style="color: var(--primary-blue); margin-bottom: var(--space-2);">
+                    🗺️ Your Recommended Internships
+                </h4>
+                <p style="color: var(--gray-600); font-size: 0.875rem;">
+                    Select a specific location from the filter above to see location-specific opportunities
+                </p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-3);">
+                ${currentRecommendations.slice(0, 6).map(rec => `
+                    <div style="background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--radius-md); padding: var(--space-3); box-shadow: var(--shadow-sm);">
+                        <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2);">
+                            <span style="font-size: 1.5rem;">📍</span>
+                            <div>
+                                <strong>${rec.title}</strong><br>
+                                <small>${rec.location}</small>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.875rem; color: var(--gray-600);">
+                            Compatibility: ${rec.compatibility_score}%<br>
+                            Category: ${rec.category}
+                        </div>
+                        <button class="btn btn-sm btn-primary" onclick="applyToInternship(${rec.internship_id})" style="margin-top: var(--space-2); width: 100%;">
+                            Apply Now
+                        </button>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    } else {
+        mapContainer.innerHTML = `
+            <div style="text-align: center; padding: var(--space-8);">
+                <div style="font-size: 3rem; margin-bottom: var(--space-3);">🗺️</div>
+                <h4 style="margin-bottom: var(--space-2);">No internships to display</h4>
+                <p style="color: var(--gray-600);">Please select filters to see available internships.</p>
+            </div>
+        `;
+    }
+}
+
+function loadSkillGaps() {
+    // This would normally be loaded from the API, but we'll simulate it
+    fetch('/api/matches')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.skill_gaps) {
+                renderSkillGaps(data.skill_gaps);
+            } else {
+                // Simulate skill gaps for demo
+                const mockSkillGaps = [
+                    {
+                        skill: 'Digital Marketing',
+                        demand_count: 8,
+                        avg_compatibility_boost: 15,
+                        learning_resources: [
+                            {name: 'Google Digital Marketing Course', type: 'Free Certification', duration: '2-3 weeks', url: 'https://learndigital.withgoogle.com'},
+                            {name: 'HubSpot Marketing Course', type: 'Free Course', duration: '1-2 weeks', url: 'https://academy.hubspot.com'}
+                        ]
+                    },
+                    {
+                        skill: 'Communication Skills',
+                        demand_count: 6,
+                        avg_compatibility_boost: 12,
+                        learning_resources: [
+                            {name: 'Effective Communication Course', type: 'Free Course', duration: '2 weeks', url: 'https://coursera.org'},
+                            {name: 'English Speaking Practice', type: 'App', duration: '4 weeks', url: 'https://duolingo.com'}
+                        ]
+                    }
+                ];
+                renderSkillGaps(mockSkillGaps);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading skill gaps:', error);
+        });
+}
+
+function renderSkillGaps(skillGaps) {
+    const container = document.getElementById('skill-gaps-list');
+    
+    if (skillGaps.length === 0) {
+        container.innerHTML = '<p>🎉 Great! No major skill gaps found. You are well-matched for available internships.</p>';
+        return;
+    }
+    
+    container.innerHTML = skillGaps.map(gap => `
+        <div style="border: 1px solid var(--warning); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); background: var(--white);">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--space-3);">
+                <div>
+                    <h4 style="color: var(--warning); margin-bottom: var(--space-1);">📚 ${gap.skill}</h4>
+                    <p style="font-size: 0.875rem; color: var(--gray-600); margin-bottom: var(--space-1);">
+                        Demanded by ${gap.demand_count} internships
+                    </p>
+                    <p style="font-size: 0.875rem; color: var(--success);">
+                        Potential compatibility boost: +${gap.avg_compatibility_boost}%
+                    </p>
+                </div>
+                <span style="background: var(--warning); color: var(--white); padding: 0.25rem 0.75rem; border-radius: var(--radius); font-size: 0.75rem; font-weight: 600;">
+                    High Demand
+                </span>
+            </div>
+            
+            <h5 style="margin-bottom: var(--space-2); color: var(--gray-700);">🎯 Recommended Learning Resources:</h5>
+            <div style="display: grid; gap: var(--space-2);">
+                ${gap.learning_resources.map(resource => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-2); background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200);">
+                        <div>
+                            <strong>${resource.name}</strong><br>
+                            <small>${resource.type} • ${resource.duration}</small>
+                        </div>
+                        <button onclick="window.open('${resource.url}', '_blank')" style="background: var(--success); color: var(--white); border: none; padding: 0.5rem 1rem; border-radius: var(--radius); cursor: pointer; font-size: 0.875rem;">
+                            Start Learning
+                        </button>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+function loadCareerRoadmap() {
+    // Generate career roadmap for the top internship match
+    const topInternship = currentRecommendations[0];
+    if (!topInternship) return;
+    
+    fetch('/api/career-roadmap', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            internship_id: topInternship.internship_id,
+            career_goal: 'Professional Growth'
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            renderCareerRoadmap(data.roadmap);
+        }
+    })
+    .catch(error => {
+        console.error('Error loading career roadmap:', error);
+        // Show mock roadmap for demo
+        renderMockCareerRoadmap();
+    });
+}
+
+function renderCareerRoadmap(roadmap) {
+    const container = document.getElementById('career-roadmap-content');
+    
+    container.innerHTML = `
+        <div style="margin-bottom: var(--space-6);">
+            <h4 style="color: var(--success); margin-bottom: var(--space-2);">🎯 ${roadmap.career_goal}</h4>
+            <p style="color: var(--gray-600);">
+                <strong>Current Level:</strong> ${roadmap.current_level}<br>
+                <strong>Timeline:</strong> ${roadmap.estimated_timeline}
+            </p>
+        </div>
+        
+        <div style="display: grid; gap: var(--space-4);">
+            ${roadmap.phases.map(phase => `
+                <div style="border: 1px solid var(--success); border-radius: var(--radius-md); padding: var(--space-4); background: var(--white);">
+                    <h5 style="color: var(--success); margin-bottom: var(--space-2);">
+                        Phase ${phase.phase}: ${phase.title}
+                    </h5>
+                    <p style="margin-bottom: var(--space-3); color: var(--gray-700);">${phase.description}</p>
+                    
+                    <div style="margin-bottom: var(--space-3);">
+                        <h6 style="margin-bottom: var(--space-2);">🎯 Key Milestones:</h6>
+                        <ul style="margin-left: var(--space-4);">
+                            ${phase.milestones.map(milestone => `<li>${milestone}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-bottom: var(--space-3);">
+                        <h6 style="margin-bottom: var(--space-2);">📚 Skills to Develop:</h6>
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--space-1);">
+                            ${phase.skills_to_develop.map(skill => `
+                                <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.75rem; border-radius: var(--radius); font-size: 0.875rem;">
+                                    ${skill}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h6 style="margin-bottom: var(--space-2);">📖 Learning Resources:</h6>
+                        <div style="display: grid; gap: var(--space-1);">
+                            ${phase.learning_resources.map(resource => `
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-2); background: var(--gray-50); border-radius: var(--radius);">
+                                    <span style="font-size: 0.875rem;">${resource.name} (${resource.duration})</span>
+                                    <span style="background: ${resource.priority === 'High' ? 'var(--error)' : 'var(--warning)'}; color: var(--white); padding: 0.25rem 0.5rem; border-radius: var(--radius); font-size: 0.75rem;">
+                                        ${resource.priority}
+                                    </span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+        
+        <div style="margin-top: var(--space-6); padding: var(--space-4); background: var(--success-light); border-radius: var(--radius-md);">
+            <h5 style="color: var(--success); margin-bottom: var(--space-2);">🚀 Next Opportunities</h5>
+            <ul style="margin-left: var(--space-4);">
+                ${roadmap.next_opportunities.map(opportunity => `<li>${opportunity}</li>`).join('')}
+            </ul>
+        </div>
+    `;
+}
+
+function renderMockCareerRoadmap() {
+    const container = document.getElementById('career-roadmap-content');
+    container.innerHTML = `
+        <div style="text-align: center; padding: var(--space-6);">
+            <div style="font-size: 3rem; margin-bottom: var(--space-3);">🛤️</div>
+            <h4 style="margin-bottom: var(--space-2);">Career Roadmap Coming Soon!</h4>
+            <p style="color: var(--gray-600);">AI-powered career guidance will be available shortly.</p>
+        </div>
+    `;
+}
+
+function sendMentorMessage() {
+    const input = document.getElementById('mentor-chat-input');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    const chatContainer = document.getElementById('mentor-chat-container');
+    
+    // Add user message
+    chatContainer.innerHTML += `
+        <div style="margin-bottom: var(--space-3); text-align: right;">
+            <div style="display: inline-block; padding: var(--space-3); background: var(--primary-blue); color: var(--white); border-radius: var(--radius-md); max-width: 80%;">
+                <strong>आप:</strong> ${message}
+            </div>
+        </div>
+    `;
+    
+    input.value = '';
+    
+    // Show typing indicator
+    chatContainer.innerHTML += `
+        <div id="typing-indicator" style="margin-bottom: var(--space-3); padding: var(--space-3); background: var(--gray-100); border-radius: var(--radius-md);">
+            <strong>AI Mentor:</strong> <em>typing...</em>
+        </div>
+    `;
+    
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    
+    // Send to AI mentor API
+    fetch('/api/ai-mentor', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            message: message,
+            context: 'general'
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Remove typing indicator
+        document.getElementById('typing-indicator').remove();
+        
+        if (data.success) {
+            const response = data.response;
+            chatContainer.innerHTML += `
+                <div style="margin-bottom: var(--space-3); padding: var(--space-3); background: var(--info-light); border-radius: var(--radius-md);">
+                    <strong>AI Mentor:</strong> ${response.message}
+                    
+                    ${response.suggestions ? `
+                        <div style="margin-top: var(--space-2);">
+                            <strong>सुझाव:</strong>
+                            <ul style="margin-left: var(--space-4); margin-top: var(--space-1);">
+                                ${response.suggestions.map(suggestion => `<li>${suggestion}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                    
+                    ${response.action_items ? `
+                        <div style="margin-top: var(--space-2);">
+                            <strong>Action Items:</strong>
+                            <ul style="margin-left: var(--space-4); margin-top: var(--space-1);">
+                                ${response.action_items.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                    
+                    <div style="margin-top: var(--space-2); font-style: italic; color: var(--success);">
+                        ${response.encouragement}
+                    </div>
+                </div>
+            `;
+        } else {
+            chatContainer.innerHTML += `
+                <div style="margin-bottom: var(--space-3); padding: var(--space-3); background: var(--error-light); border-radius: var(--radius-md);">
+                    <strong>AI Mentor:</strong> माफ करें, कुछ technical issue है। कृपया दोबारा try करें।
+                </div>
+            `;
+        }
+        
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    })
+    .catch(error => {
+        console.error('Error sending mentor message:', error);
+        document.getElementById('typing-indicator').remove();
+        
+        // Mock response for demo
+        chatContainer.innerHTML += `
+            <div style="margin-bottom: var(--space-3); padding: var(--space-3); background: var(--info-light); border-radius: var(--radius-md);">
+                <strong>AI Mentor:</strong> धन्यवाद आपके सवाल के लिए! मैं आपकी career में help करने के लिए यहां हूं। आपके skills और goals के आधार पर मैं personalized guidance दे सकता हूं। कृपया अपने specific career goals के बारे में बताएं।
+                
+                <div style="margin-top: var(--space-2); font-style: italic; color: var(--success);">
+                    आपकी journey unique है और मैं आपके साथ हूं! 🚀
+                </div>
+            </div>
+        `;
+        
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+}
+
+// Auto-send mentor message on Enter key
+document.addEventListener('keypress', function(e) {
+    if (e.target.id === 'mentor-chat-input' && e.key === 'Enter') {
+        sendMentorMessage();
+    }
+});
+</script>
+{% endblock %}

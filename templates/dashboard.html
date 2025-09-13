@@ -1,0 +1,1126 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NAVIGATE.AI{% endblock %}
+
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <section class="dashboard-header" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--info) 100%); color: var(--white); padding: var(--space-12) 0;">
+        <div class="container">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 data-translate="dashboard.title" style="color: var(--white); margin-bottom: var(--space-3);">Dashboard</h1>
+                    <p data-translate="dashboard.overview" style="color: rgba(255,255,255,0.9);">
+                        Track your skill transformation journey and recommendations
+                    </p>
+                </div>
+                <div class="dashboard-actions" style="display: flex; gap: var(--space-3);">
+                    <button class="btn btn-secondary" onclick="refreshDashboard()" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: var(--white);">
+                        🔄 Refresh
+                    </button>
+                    <button class="btn btn-primary" onclick="exportDashboard()" style="background: var(--success); border-color: var(--success); color: var(--white);">
+                        📊 Export Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="metrics-section" style="padding: var(--space-12) 0; background: linear-gradient(135deg, var(--gray-50) 0%, var(--info-light) 100%);">
+        <div class="container">
+            <div class="grid grid-cols-lg-4 grid-cols-md-2 gap-6">
+                <div class="metrics-card card" style="border: 1px solid var(--success); border-left: 4px solid var(--success); box-shadow: var(--shadow-md);">
+                    <div class="card-body" style="padding: var(--space-6);">
+                        <div class="metrics-header" style="display: flex; align-items: center; margin-bottom: var(--space-4);">
+                            <span class="metrics-icon" style="font-size: 1.5rem; margin-right: var(--space-3); color: var(--success);">🎯</span>
+                            <span class="metrics-title" data-translate="dashboard.totalSkills" style="font-weight: 600; color: var(--gray-700);">Total Skills</span>
+                        </div>
+                        <div class="metrics-value" id="user-skills" style="font-size: 2rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-2);">0</div>
+                        <div class="metrics-trend positive" style="display: flex; align-items: center; color: var(--success);">
+                            <span class="trend-indicator" style="margin-right: var(--space-1);">↗</span>
+                            <span class="trend-value" style="font-weight: 600;">+12%</span>
+                            <span class="trend-label" style="margin-left: var(--space-1); color: var(--gray-600);">this week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-card card" style="border: 1px solid var(--primary-blue); border-left: 4px solid var(--primary-blue); box-shadow: var(--shadow-md);">
+                    <div class="card-body" style="padding: var(--space-6);">
+                        <div class="metrics-header" style="display: flex; align-items: center; margin-bottom: var(--space-4);">
+                            <span class="metrics-icon" style="font-size: 1.5rem; margin-right: var(--space-3); color: var(--primary-blue);">🎲</span>
+                            <span class="metrics-title" data-translate="dashboard.matchedInternships" style="font-weight: 600; color: var(--gray-700);">Matched Internships</span>
+                        </div>
+                        <div class="metrics-value" id="user-matches" style="font-size: 2rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-2);">0</div>
+                        <div class="metrics-trend positive" style="display: flex; align-items: center; color: var(--primary-blue);">
+                            <span class="trend-indicator" style="margin-right: var(--space-1);">↗</span>
+                            <span class="trend-value" style="font-weight: 600;">+5</span>
+                            <span class="trend-label" style="margin-left: var(--space-1); color: var(--gray-600);">new matches</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-card card" style="border: 1px solid var(--warning); border-left: 4px solid var(--warning); box-shadow: var(--shadow-md);">
+                    <div class="card-body" style="padding: var(--space-6);">
+                        <div class="metrics-header" style="display: flex; align-items: center; margin-bottom: var(--space-4);">
+                            <span class="metrics-icon" style="font-size: 1.5rem; margin-right: var(--space-3); color: var(--warning);">📈</span>
+                            <span class="metrics-title" data-translate="dashboard.avgCompatibility" style="font-weight: 600; color: var(--gray-700);">Avg. Compatibility</span>
+                        </div>
+                        <div class="metrics-value" id="user-avg-score" style="font-size: 2rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-2);">0%</div>
+                        <div class="metrics-trend positive" style="display: flex; align-items: center; color: var(--warning);">
+                            <span class="trend-indicator" style="margin-right: var(--space-1);">↗</span>
+                            <span class="trend-value" style="font-weight: 600;">+3%</span>
+                            <span class="trend-label" style="margin-left: var(--space-1); color: var(--gray-600);">improved</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-card card" style="border: 1px solid var(--info); border-left: 4px solid var(--info); box-shadow: var(--shadow-md);">
+                    <div class="card-body" style="padding: var(--space-6);">
+                        <div class="metrics-header" style="display: flex; align-items: center; margin-bottom: var(--space-4);">
+                            <span class="metrics-icon" style="font-size: 1.5rem; margin-right: var(--space-3); color: var(--info);">📋</span>
+                            <span class="metrics-title" data-translate="dashboard.applications" style="font-weight: 600; color: var(--gray-700);">Applications</span>
+                        </div>
+                        <div class="metrics-value" id="user-applications" style="font-size: 2rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-2);">0</div>
+                        <div class="metrics-trend neutral" style="display: flex; align-items: center; color: var(--gray-500);">
+                            <span class="trend-indicator" style="margin-right: var(--space-1);">→</span>
+                            <span class="trend-value" style="font-weight: 600;">0</span>
+                            <span class="trend-label" style="margin-left: var(--space-1); color: var(--gray-600);">pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Profile Section -->
+    <section class="profile-section" style="padding: var(--space-12) 0; background: var(--white);">
+        <div class="container">
+            <div class="card" style="border: 1px solid var(--primary-blue); box-shadow: var(--shadow-lg);">
+                <div class="card-header" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--info) 100%); color: var(--white);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3 data-translate="dashboard.profile">Profile & Preferences</h3>
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 0;">Manage your personal information and location preferences</p>
+                        </div>
+                        <button class="btn btn-outline" id="edit-profile-btn" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: var(--white);">
+                            ✏️ Edit Profile
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: var(--space-8);">
+                    <div class="grid grid-cols-lg-3 gap-8">
+                        <!-- Personal Information -->
+                        <div class="profile-info-section">
+                            <div class="card" style="border: 1px solid var(--success); height: 100%;">
+                                <div class="card-header" style="background: var(--success-light); border-bottom: 1px solid var(--success);">
+                                    <h5 style="margin-bottom: 0; display: flex; align-items: center; color: var(--success);">
+                                        <i class="icon" style="margin-right: var(--space-2);">👤</i> 
+                                        <span data-translate="profile.personalInfo">Personal Information</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" style="padding: var(--space-6);">
+                            <div class="profile-field">
+                                <label class="profile-label">Name:</label>
+                                <div class="profile-value" id="user-name">
+                                    <span id="user-name-display">Loading...</span>
+                                    <input type="text" id="user-name-edit" class="form-input d-none" placeholder="Enter your name">
+                                </div>
+                            </div>
+                            <div class="profile-field">
+                                <label class="profile-label">Email:</label>
+                                <div class="profile-value" id="user-email">
+                                    <span id="user-email-display">Loading...</span>
+                                </div>
+                            </div>
+                            <div class="profile-field">
+                                <label class="profile-label">Phone:</label>
+                                <div class="profile-value" id="user-phone">
+                                    <span id="user-phone-display">Not provided</span>
+                                    <input type="tel" id="user-phone-edit" class="form-input d-none" placeholder="Enter phone number">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Preferences -->
+                        <div class="location-section">
+                            <div class="card" style="border: 1px solid var(--warning); height: 100%;">
+                                <div class="card-header" style="background: var(--warning-light); border-bottom: 1px solid var(--warning);">
+                                    <h5 style="margin-bottom: 0; display: flex; align-items: center; color: var(--warning);">
+                                        <i class="icon" style="margin-right: var(--space-2);">📍</i> 
+                                        <span data-translate="profile.location">Location & Preferences</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" style="padding: var(--space-6);">
+                            <div class="profile-field">
+                                <label class="profile-label">Current State:</label>
+                                <div class="profile-value" id="user-state">
+                                    <span id="user-state-display">Not set</span>
+                                    <select id="user-state-edit" class="form-input d-none">
+                                        <option value="">Select State</option>
+                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                        <option value="Assam">Assam</option>
+                                        <option value="Bihar">Bihar</option>
+                                        <option value="Chhattisgarh">Chhattisgarh</option>
+                                        <option value="Goa">Goa</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value=" Haryana">Haryana</option>
+                                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                        <option value="Jharkhand">Jharkhand</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Kerala">Kerala</option>
+                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Manipur">Manipur</option>
+                                        <option value="Meghalaya">Meghalaya</option>
+                                        <option value="Mizoram">Mizoram</option>
+                                        <option value="Nagaland">Nagaland</option>
+                                        <option value="Odisha">Odisha</option>
+                                        <option value="Punjab">Punjab</option>
+                                        <option value="Rajasthan">Rajasthan</option>
+                                        <option value="Sikkim">Sikkim</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="Telangana">Telangana</option>
+                                        <option value="Tripura">Tripura</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="Uttarakhand">Uttarakhand</option>
+                                        <option value="West Bengal">West Bengal</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                        <option value="Ladakh">Ladakh</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="profile-field">
+                                <label class="profile-label">District:</label>
+                                <div class="profile-value" id="user-district">
+                                    <span id="user-district-display">Not set</span>
+                                    <input type="text" id="user-district-edit" class="form-input d-none" placeholder="Enter district">
+                                </div>
+                            </div>
+
+                            <div class="profile-field">
+                                <label class="profile-label">Age:</label>
+                                <div class="profile-value" id="user-age">
+                                    <span id="user-age-display">Not provided</span>
+                                    <input type="number" id="user-age-edit" class="form-input d-none" placeholder="Enter age" min="16" max="60">
+                                </div>
+                            </div>
+                            <div class="profile-field">
+                                <label class="profile-label">Education Level:</label>
+                                <div class="profile-value" id="user-education">
+                                    <span id="user-education-display">Not provided</span>
+                                    <select id="user-education-edit" class="form-input d-none">
+                                        <option value="">Select Education Level</option>
+                                        <option value="school">School (10th/12th)</option>
+                                        <option value="intermediate">Intermediate/Diploma</option>
+                                        <option value="graduate">Graduate</option>
+                                        <option value="postgraduate">Post Graduate</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="profile-field">
+                                <label class="profile-label">Experience (Years):</label>
+                                <div class="profile-value" id="user-experience">
+                                    <span id="user-experience-display">0 years</span>
+                                    <input type="number" id="user-experience-edit" class="form-input d-none" placeholder="Years of experience" min="0" max="20">
+                                </div>
+                            </div>
+                            <div class="profile-field">
+                                <label class="profile-label">Preferred Languages:</label>
+                                <div class="language-preferences">
+                                    <div class="language-tags" id="user-languages">
+                                        <span class="language-tag">English</span>
+                                        <span class="language-tag">हिंदी</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="profile-field">
+                                <label class="profile-label">Internship Radius:</label>
+                                <div class="profile-value">
+                                    <span id="internship-radius-display">Within State</span>
+                                    <select id="internship-radius-edit" class="form-input d-none">
+                                        <option value="city">Same City</option>
+                                        <option value="district">Same District</option>
+                                        <option value="state">Within State</option>
+                                        <option value="nearby">Nearby States</option>
+                                        <option value="anywhere">Anywhere in India</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Skills Management -->
+                        <div class="skills-management-section">
+                            <div class="card" style="border: 1px solid var(--info); height: 100%;">
+                                <div class="card-header" style="background: var(--info-light); border-bottom: 1px solid var(--info);">
+                                    <h5 style="margin-bottom: 0; display: flex; align-items: center; color: var(--info);">
+                                        <i class="icon" style="margin-right: var(--space-2);">🎯</i> 
+                                        <span data-translate="dashboard.skillsManagement">Skills Management</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" style="padding: var(--space-6);">
+                        <div class="skills-quick-manage">
+                            <h5 class="mb-3">
+                                <i class="icon">⚡</i> 
+                                <span data-translate="profile.quickSkills">Quick Skills</span>
+                            </h5>
+                            <div class="recent-skills mb-3">
+                                <label class="profile-label">Recent Skills Added:</label>
+                                <div id="recent-skills-list" class="skills-list">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="quick-add-skill">
+                                <label class="profile-label">Add New Skill:</label>
+                                <div class="input-group">
+                                    <input type="text" id="quick-skill-input" class="form-input" placeholder="Describe a skill in any language">
+                                    <button class="btn btn-secondary" id="quick-add-skill-btn">
+                                        ➕ Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Actions -->
+                <div class="profile-actions d-none" id="profile-actions">
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button class="btn btn-ghost" id="cancel-profile-edit">Cancel</button>
+                        <button class="btn btn-primary" id="save-profile-btn">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <div class="dashboard-grid">
+        <!-- Skills Analysis -->
+        <section class="skills-analysis-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 data-translate="dashboard.skillsDistribution">Skills Distribution</h3>
+                    <p class="text-muted mb-0">Breakdown of your skills by category</p>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="skills-chart" width="300" height="300"></canvas>
+                    </div>
+                    <div class="skills-summary mt-3">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="summary-item">
+                                    <div class="summary-value" id="dominant-category">Agriculture</div>
+                                    <div class="summary-label">Dominant Category</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="summary-item">
+                                    <div class="summary-value" id="skill-diversity">4</div>
+                                    <div class="summary-label">Categories</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="summary-item">
+                                    <div class="summary-value" id="avg-confidence">78%</div>
+                                    <div class="summary-label">Avg Confidence</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compatibility Trends -->
+        <section class="compatibility-trends-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 data-translate="dashboard.compatibilityTrends">Compatibility Trends</h3>
+                    <p class="text-muted mb-0">How your match scores improve over time</p>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="compatibility-chart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="trend-insights mt-3">
+                        <div class="insight-item">
+                            <span class="insight-icon">💡</span>
+                            <span class="insight-text">Your compatibility scores have improved by 15% this month</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-icon">🎯</span>
+                            <span class="insight-text">Best matching category: Agricultural Operations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Matches -->
+        <section class="top-matches-section">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3>🏆 Top Internship Matches</h3>
+                        <p class="text-muted mb-0">Your best compatibility scores</p>
+                    </div>
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-primary btn-sm">
+                        View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div id="top-matches-list">
+                        <!-- Top matches will be loaded here -->
+                        <div class="loading-placeholder">
+                            <div class="skeleton skeleton-title"></div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-activity-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 data-translate="dashboard.recentActivity">Recent Activity</h3>
+                    <p class="text-muted mb-0">Your latest actions and updates</p>
+                </div>
+                <div class="card-body">
+                    <div id="activity-feed">
+                        <!-- Activity items will be loaded here -->
+                        <div class="activity-placeholder">
+                            <div class="activity-item">
+                                <div class="activity-icon skeleton"></div>
+                                <div class="activity-content">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Radar -->
+        <section class="skill-radar-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>🎯 Skill Profile</h3>
+                    <p class="text-muted mb-0">Your competency levels across different areas</p>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="skill-radar-chart" width="300" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Platform Stats -->
+        <section class="platform-stats-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>🌍 Platform Impact</h3>
+                    <p class="text-muted mb-0">NAVIGATE.AI community statistics</p>
+                </div>
+                <div class="card-body">
+                    <div class="platform-metrics">
+                        <div class="platform-metric">
+                            <div class="metric-value" id="total-users">0</div>
+                            <div class="metric-label">Rural Students</div>
+                        </div>
+                        <div class="platform-metric">
+                            <div class="metric-value" id="total-skills">0</div>
+                            <div class="metric-label">Skills Translated</div>
+                        </div>
+                        <div class="platform-metric">
+                            <div class="metric-value" id="total-matches">0</div>
+                            <div class="metric-label">Successful Matches</div>
+                        </div>
+                        <div class="platform-metric">
+                            <div class="metric-value" id="avg-compatibility">0%</div>
+                            <div class="metric-label">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Quick Actions Panel -->
+    <section class="quick-actions-panel py-4">
+        <div class="card">
+            <div class="card-header">
+                <h3>⚡ Quick Actions</h3>
+                <p class="text-muted mb-0">Common tasks and shortcuts</p>
+            </div>
+            <div class="card-body">
+                <div class="quick-actions-grid">
+                    <button class="action-btn" onclick="location.href='{{ url_for('skills_input') }}'">
+                        <span class="action-icon">🎤</span>
+                        <span class="action-text">Record New Skill</span>
+                    </button>
+
+                    <button class="action-btn" onclick="updateMatches()">
+                        <span class="action-icon">🔄</span>
+                        <span class="action-text">Update Matches</span>
+                    </button>
+
+                    <button class="action-btn" onclick="shareProgress()">
+                        <span class="action-icon">📱</span>
+                        <span class="action-text">Share Progress</span>
+                    </button>
+
+                    <button class="action-btn" onclick="downloadReport()">
+                        <span class="action-icon">📊</span>
+                        <span class="action-text">Download Report</span>
+                    </button>
+
+                    <button class="action-btn" onclick="location.href='{{ url_for('recommendations') }}'">
+                        <span class="action-icon">🎯</span>
+                        <span class="action-text">View Opportunities</span>
+                    </button>
+
+                    <button class="action-btn" onclick="sendWhatsAppUpdate()">
+                        <span class="action-icon">💬</span>
+                        <span class="action-text">WhatsApp Update</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, var(--light-earth) 0%, #E8F5E8 100%);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 2rem;
+    padding: 2rem;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.metrics-section {
+    margin-bottom: 2rem;
+}
+
+.metrics-card {
+    text-align: center;
+    padding: 1.5rem;
+    border: none;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.metrics-card:hover {
+    transform: translateY(-2px);
+}
+
+.metrics-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.metrics-icon {
+    font-size: 1.5rem;
+}
+
+.metrics-title {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.metrics-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-green);
+    margin-bottom: 0.5rem;
+}
+
+.metrics-trend {
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.metrics-trend.positive {
+    color: var(--success-green);
+}
+
+.metrics-trend.negative {
+    color: var(--error-red);
+}
+
+.metrics-trend.neutral {
+    color: var(--text-muted);
+}
+
+.trend-indicator {
+    font-weight: bold;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-bottom: 1rem;
+}
+
+.skills-summary {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 1rem;
+}
+
+.summary-item {
+    text-align: center;
+}
+
+.summary-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-green);
+}
+
+.summary-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.trend-insights {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 1rem;
+}
+
+.insight-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.insight-icon {
+    font-size: 1rem;
+}
+
+.top-matches-list .match-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: var(--border-radius);
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.top-matches-list .match-item:hover {
+    background: #f8f9fa;
+    border-color: var(--secondary-green);
+}
+
+.match-info h5 {
+    margin: 0 0 0.25rem 0;
+    color: var(--primary-green);
+}
+
+.match-info p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.match-score {
+    text-align: center;
+}
+
+.score-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--success-green);
+}
+
+.score-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.activity-feed {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--light-earth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-text {
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.activity-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.platform-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.platform-metric {
+    text-align: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: var(--border-radius);
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-green);
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.action-btn:hover {
+    border-color: var(--secondary-green);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.action-icon {
+    font-size: 2rem;
+}
+
+.action-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .dashboard-header {
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .dashboard-actions {
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .platform-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .metrics-value {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-btn {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+    }
+
+    .action-icon {
+        font-size: 1.5rem;
+    }
+}
+
+/* Loading states */
+.loading-placeholder {
+    padding: 1rem;
+}
+
+.activity-placeholder .activity-item {
+    opacity: 0.5;
+}
+
+.activity-placeholder .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading-shimmer 1.5s infinite;
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+    .metrics-card,
+    .card {
+        background: #2d2d2d;
+        border-color: #444;
+    }
+
+    .platform-metric,
+    .action-btn {
+        background: #3d3d3d;
+        border-color: #555;
+    }
+
+    .activity-icon {
+        background: #3d3d3d;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize dashboard
+    initializeDashboard();
+});
+
+function initializeDashboard() {
+    // Load analytics data
+    if (window.skillBridgeApp) {
+        window.skillBridgeApp.loadAnalytics();
+        window.skillBridgeApp.loadDashboardCharts();
+    }
+
+    // Load additional dashboard data
+    loadTopMatches();
+    loadActivityFeed();
+
+    console.log('Dashboard initialized');
+}
+
+function loadTopMatches() {
+    fetch('/api/matches')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.matches.length > 0) {
+                renderTopMatches(data.matches.slice(0, 3));
+            } else {
+                renderEmptyMatches();
+            }
+        })
+        .catch(error => {
+            console.error('Error loading top matches:', error);
+            renderEmptyMatches();
+        });
+}
+
+function renderTopMatches(matches) {
+    const container = document.getElementById('top-matches-list');
+
+    container.innerHTML = matches.map(match => `
+        <div class="match-item">
+            <div class="match-info">
+                <h5>${match.title}</h5>
+                <p>${match.company} • ${match.location}</p>
+            </div>
+            <div class="match-score">
+                <div class="score-value">${match.compatibility_score}%</div>
+                <div class="score-label">Match</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderEmptyMatches() {
+    const container = document.getElementById('top-matches-list');
+    container.innerHTML = `
+        <div class="text-center text-muted py-4">
+            <div class="mb-3">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+            </div>
+            <p>No matches found yet.</p>
+            <p class="small">Record more skills to get better matches!</p>
+        </div>
+    `;
+}
+
+function loadActivityFeed() {
+    // Simulate activity feed data
+    const activities = [
+        {
+            icon: '🎤',
+            text: 'Recorded new skill: "Dairy farming experience"',
+            time: '2 hours ago'
+        },
+        {
+            icon: '🔄',
+            text: 'Skill translated to "Agricultural Operations Management"',
+            time: '2 hours ago'
+        },
+        {
+            icon: '🎯',
+            text: 'Found 3 new internship matches',
+            time: '3 hours ago'
+        },
+        {
+            icon: '📊',
+            text: 'Compatibility score improved to 89%',
+            time: '1 day ago'
+        },
+        {
+            icon: '📝',
+            text: 'Profile updated with location preference',
+            time: '2 days ago'
+        }
+    ];
+
+    renderActivityFeed(activities);
+}
+
+function renderActivityFeed(activities) {
+    const container = document.getElementById('activity-feed');
+
+    container.innerHTML = activities.map(activity => `
+        <div class="activity-item">
+            <div class="activity-icon">${activity.icon}</div>
+            <div class="activity-content">
+                <div class="activity-text">${activity.text}</div>
+                <div class="activity-time">${activity.time}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function refreshDashboard() {
+    // Show loading state
+    document.querySelectorAll('.metrics-value').forEach(el => {
+        el.innerHTML = '<div class="spinner"></div>';
+    });
+
+    // Reload all dashboard data
+    setTimeout(() => {
+        initializeDashboard();
+
+        if (window.skillBridgeApp) {
+            window.skillBridgeApp.showAlert('Dashboard refreshed successfully!', 'success');
+        }
+    }, 1500);
+}
+
+function exportDashboard() {
+    // Generate dashboard report
+    const reportData = {
+        user: '{{ session.username }}',
+        generated_at: new Date().toISOString(),
+        metrics: {
+            total_skills: document.getElementById('user-skills').textContent,
+            matches: document.getElementById('user-matches').textContent,
+            avg_compatibility: document.getElementById('user-avg-score').textContent
+        },
+        platform_stats: {
+            total_users: document.getElementById('total-users').textContent,
+            total_skills: document.getElementById('total-skills').textContent,
+            total_matches: document.getElementById('total-matches').textContent
+        }
+    };
+
+    const blob = new Blob([JSON.stringify(reportData, null, 2)], { 
+        type: 'application/json' 
+    });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `skillbridge-dashboard-${Date.now()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    URL.revokeObjectURL(url);
+}
+
+function updateMatches() {
+    if (window.skillBridgeApp) {
+        window.skillBridgeApp.updateCompatibilityScores();
+        window.skillBridgeApp.showAlert('Updating your internship matches...', 'info');
+
+        setTimeout(() => {
+            loadTopMatches();
+            window.skillBridgeApp.showAlert('Matches updated successfully!', 'success');
+        }, 2000);
+    }
+}
+
+function shareProgress() {
+    const metrics = {
+        skills: document.getElementById('user-skills').textContent,
+        matches: document.getElementById('user-matches').textContent,
+        compatibility: document.getElementById('user-avg-score').textContent
+    };
+
+    const message = `🌾 My NAVIGATE.AI Progress:
+📊 ${metrics.skills} skills translated
+🎯 ${metrics.matches} internship matches
+📈 ${metrics.compatibility} average compatibility
+
+Transforming traditional skills into professional recommendations!
+
+Join me: ${window.location.origin}`;
+
+    if (navigator.share) {
+        navigator.share({
+            title: 'My NAVIGATE.AI Progress',
+            text: message,
+            url: window.location.origin
+        });
+    } else {
+        // Fallback to WhatsApp
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+    }
+}
+
+function downloadReport() {
+    // Generate comprehensive PDF report (simplified for demo)
+    const reportContent = `
+        SKILLBRIDGE DASHBOARD REPORT
+        Generated: ${new Date().toLocaleDateString()}
+
+        USER METRICS:
+        - Total Skills: ${document.getElementById('user-skills').textContent}
+        - Matches Found: ${document.getElementById('user-matches').textContent}
+        - Avg Compatibility: ${document.getElementById('user-avg-score').textContent}
+
+        PLATFORM IMPACT:
+        - Total Users: ${document.getElementById('total-users').textContent}
+        - Skills Translated: ${document.getElementById('total-skills').textContent}
+        - Successful Matches: ${document.getElementById('total-matches').textContent}
+    `;
+
+    const blob = new Blob([reportContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `skillbridge-report-${Date.now()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    URL.revokeObjectURL(url);
+}
+
+function sendWhatsAppUpdate() {
+    if (window.skillBridgeApp) {
+        window.skillBridgeApp.sendWhatsAppRecommendations();
+    }
+}
+</script>
+{% endblock %}

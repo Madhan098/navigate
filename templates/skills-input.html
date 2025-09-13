@@ -1,0 +1,653 @@
+{% extends "base.html" %}
+
+{% block title %}Record Your Skills - NAVIGATE.AI{% endblock %}
+
+{% block body_class %}skills-page{% endblock %}
+
+{% block content %}
+<div class="skills-container">
+    <!-- Page Header -->
+    <section class="page-header text-center">
+        <div class="container">
+            <h1 data-translate="skills.title">Your Skills</h1>
+            <p data-translate="skills.record">
+                Record your skills using voice or text to get professional translations
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Input Section -->
+    <section class="skills-input-section" style="background: linear-gradient(135deg, var(--gray-50) 0%, var(--info-light) 100%); padding: var(--space-12) 0;">
+        <div class="container">
+            <div class="grid grid-cols-lg-2 gap-8">
+                <!-- Voice Recording Column -->
+                <div class="skills-input-card">
+                    <div class="card" style="height: 100%; border: 1px solid var(--primary-blue); box-shadow: var(--shadow-lg);">
+                        <div class="card-header" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--info) 100%); color: var(--white);">
+                            <h3 data-translate="skills.recordVoice">🎤 Record with Voice</h3>
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 0;">Speak your skills in your native language</p>
+                        </div>
+                        <div class="card-body" style="padding: var(--space-8);">
+                            <div id="voice-recorder-container">
+                                <!-- Voice recorder will be initialized here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manual Input Column -->
+                <div class="skills-input-card">
+                    <div class="card" style="height: 100%; border: 1px solid var(--success); box-shadow: var(--shadow-lg);">
+                        <div class="card-header" style="background: linear-gradient(135deg, var(--success) 0%, var(--success-light) 100%); color: var(--white);">
+                            <h3 data-translate="skills.typeHere">✍️ Type Your Skills</h3>
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 0;">Manually enter your skills for translation</p>
+                        </div>
+                        <div class="card-body" style="padding: var(--space-8);">
+                            <div id="skill-translator-container">
+                                <!-- Skill translator will be initialized here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Translation Results -->
+    <section class="translation-results-section" style="padding: var(--space-12) 0; background: var(--white);">
+        <div class="container">
+            <div class="flex justify-center">
+                <div style="width: 100%; max-width: 800px;">
+                    <div class="card" style="border: 1px solid var(--warning); box-shadow: var(--shadow-lg);">
+                        <div class="card-header" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning-light) 100%); color: var(--white);">
+                            <h3>🔄 Latest Translation</h3>
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 0;">Your most recent skill translation will appear here</p>
+                        </div>
+                        <div class="card-body" style="padding: var(--space-8);">
+                            <div id="translation-result">
+                                <div class="text-center" style="color: var(--gray-600); padding: var(--space-8) 0;">
+                                    <div style="margin-bottom: var(--space-6);">
+                                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 2L2 7v10c0 5.55 3.84 10 9 11 1.16.21 2.34.21 3.5 0 5.16-1 9-5.45 9-11V7l-10-5z"/>
+                                            <path d="M8 11l2 2 4-4"/>
+                                        </svg>
+                                    </div>
+                                    <p>Record or type your skills above to see the AI translation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Skills List -->
+    <section class="user-skills-section" style="padding: var(--space-12) 0; background: var(--gray-50);">
+        <div class="container">
+            <div class="flex justify-center">
+                <div style="width: 100%; max-width: 1000px;">
+                    <div class="card" style="border: 1px solid var(--primary-blue); box-shadow: var(--shadow-lg);">
+                        <div class="card-header" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--info) 100%); color: var(--white); display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 data-translate="skills.title">Your Recorded Skills</h3>
+                                <p style="color: rgba(255,255,255,0.9); margin-bottom: 0;">All your translated skills</p>
+                            </div>
+                            <div class="skills-actions" style="display: flex; gap: var(--space-2);">
+                                <button class="btn btn-outline btn-sm" onclick="exportSkills()" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: var(--white);">
+                                    📤 Export
+                                </button>
+                                <button class="btn btn-secondary btn-sm" onclick="window.skillBridgeApp.updateCompatibilityScores()" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: var(--white);">
+                                    🔄 Update Matches
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body" style="padding: var(--space-8);">
+                            <div id="skills-list">
+                                <!-- Skills will be loaded here -->
+                                <div class="loading-placeholder">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions-section" style="padding: var(--space-16) 0; background: linear-gradient(135deg, var(--info-light) 0%, var(--white) 100%);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: var(--space-12);">
+                <h3 style="color: var(--primary-blue); margin-bottom: var(--space-4);">What's Next?</h3>
+                <p style="color: var(--gray-600);">Continue your journey to professional recommendations</p>
+            </div>
+            
+            <div class="grid grid-cols-md-3 gap-6" style="max-width: 900px; margin: 0 auto;">
+                <a href="{{ url_for('dashboard') }}" class="action-card card text-center" style="border: 1px solid var(--success); transition: var(--transition-fast); text-decoration: none; color: inherit;">
+                    <div class="card-body" style="padding: var(--space-8);">
+                        <div class="action-icon" style="font-size: 3rem; margin-bottom: var(--space-4); color: var(--success);">📊</div>
+                        <h4 style="color: var(--gray-900); margin-bottom: var(--space-3);">View Dashboard</h4>
+                        <p style="color: var(--gray-600);">See your skill analytics and progress</p>
+                    </div>
+                </a>
+                
+                <a href="{{ url_for('recommendations') }}" class="action-card card text-center" style="border: 1px solid var(--warning); transition: var(--transition-fast); text-decoration: none; color: inherit;">
+                    <div class="card-body" style="padding: var(--space-8);">
+                        <div class="action-icon" style="font-size: 3rem; margin-bottom: var(--space-4); color: var(--warning);">🎯</div>
+                        <h4 style="color: var(--gray-900); margin-bottom: var(--space-3);">Find Matches</h4>
+                        <p style="color: var(--gray-600);">Discover internship recommendations</p>
+                    </div>
+                </a>
+                
+                <button class="action-card card text-center" onclick="shareOnWhatsApp()" style="border: 1px solid var(--info); transition: var(--transition-fast); background: var(--white); cursor: pointer;">
+                    <div class="card-body" style="padding: var(--space-8);">
+                        <div class="action-icon" style="font-size: 3rem; margin-bottom: var(--space-4); color: var(--info);">📱</div>
+                        <h4 style="color: var(--gray-900); margin-bottom: var(--space-3);">Share Progress</h4>
+                        <p style="color: var(--gray-600);">Tell others about NAVIGATE.AI</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.skills-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.page-header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--info-light) 100%);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-8);
+    color: var(--white);
+    padding: var(--space-8) 0;
+}
+
+.page-header h1 {
+    color: var(--white);
+    margin-bottom: var(--space-3);
+}
+
+.page-header p {
+    color: rgba(255,255,255,0.9);
+}
+
+.action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.skills-input-card {
+    height: 100%;
+}
+
+.grid {
+    display: grid;
+}
+
+.grid-cols-lg-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-md-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.gap-6 {
+    gap: var(--space-6);
+}
+
+.gap-8 {
+    gap: var(--space-8);
+}
+
+@media (max-width: 768px) {
+    .grid-cols-lg-2,
+    .grid-cols-md-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.action-card {
+    text-decoration: none;
+    color: inherit;
+    padding: 2rem 1rem;
+    border: none;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: white;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    color: inherit;
+    text-decoration: none;
+}
+
+.action-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.action-card h4 {
+    color: var(--primary-green);
+    margin-bottom: 0.5rem;
+}
+
+.loading-placeholder {
+    padding: 2rem;
+}
+
+.skills-actions .btn {
+    white-space: nowrap;
+}
+
+/* Voice recorder specific styles */
+.voice-recorder-widget {
+    text-align: center;
+}
+
+.voice-button-container {
+    margin: 2rem 0;
+}
+
+.voice-transcript .card {
+    background: #f8f9fa;
+    border: 1px dashed #dee2e6;
+}
+
+/* Skill translator specific styles */
+.skill-translator-widget {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.manual-input-section {
+    flex: 1;
+}
+
+.quick-skills-section {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.quick-skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.quick-skill-btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Translation result styles */
+.skill-translation-card {
+    border: 1px solid #e0e0e0;
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem;
+    background: white;
+}
+
+.translation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.original-skill {
+    flex: 1;
+}
+
+.language-badge {
+    background: var(--secondary-green);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-right: 0.5rem;
+}
+
+.original-text {
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.confidence-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+        var(--confidence-color, var(--success-green)) 0deg,
+        var(--confidence-color, var(--success-green)) calc(var(--current-confidence, 0) * 3.6deg),
+        #e0e0e0 calc(var(--current-confidence, 0) * 3.6deg),
+        #e0e0e0 360deg
+    );
+    position: relative;
+}
+
+.confidence-circle::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    background: white;
+    border-radius: 50%;
+}
+
+.confidence-value {
+    position: relative;
+    z-index: 1;
+    font-weight: bold;
+    font-size: 0.875rem;
+    color: var(--primary-green);
+}
+
+.translated-skill {
+    margin-bottom: 1rem;
+}
+
+.category-badge {
+    background: var(--accent-gold);
+    color: var(--text-dark);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius);
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.translated-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    margin: 0;
+}
+
+.translation-details {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: var(--border-radius);
+    margin: 1rem 0;
+}
+
+.keywords .badge {
+    margin-right: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.translation-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .skills-container {
+        padding: 0 1rem;
+    }
+    
+    .card-header {
+        padding: 1rem;
+    }
+    
+    .translation-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .confidence-circle {
+        align-self: center;
+    }
+    
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .skills-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .translation-actions {
+        justify-content: center;
+    }
+}
+
+/* Animation for new translations */
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.translation-result.new {
+    animation: slideInUp 0.5s ease-out;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize skills page
+    initializeSkillsPage();
+});
+
+function initializeSkillsPage() {
+    // Load user's existing skills
+    if (window.skillBridgeApp) {
+        window.skillBridgeApp.loadUserSkills();
+    }
+    
+    // Set up export functionality
+    setupExportFunctionality();
+    
+    // Modal handlers disabled
+    
+    // Set up copy to clipboard
+    setupClipboardHandlers();
+    
+    console.log('Skills page initialized');
+}
+
+function setupExportFunctionality() {
+    window.exportSkills = function() {
+        if (window.skillBridgeApp && window.skillBridgeApp.skillTranslator) {
+            window.skillBridgeApp.skillTranslator.exportTranslations();
+        } else {
+            // Fallback export
+            exportSkillsAsJSON();
+        }
+    };
+}
+
+function exportSkillsAsJSON() {
+    fetch('/skills/list')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const exportData = {
+                    skills: data.skills,
+                    exported_at: new Date().toISOString(),
+                    user: '{{ session.username or "Anonymous" }}'
+                };
+                
+                const blob = new Blob([JSON.stringify(exportData, null, 2)], { 
+                    type: 'application/json' 
+                });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `skillbridge-skills-${Date.now()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                URL.revokeObjectURL(url);
+            }
+        })
+        .catch(error => {
+            console.error('Export failed:', error);
+            if (window.skillBridgeApp) {
+                window.skillBridgeApp.showAlert('Failed to export skills', 'error');
+            }
+        });
+}
+
+function setupModalHandlers() {
+    // Modal handlers disabled - no popups
+}
+
+function setupClipboardHandlers() {
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('copy-skill-btn')) {
+            const textToCopy = e.target.dataset.text;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showTemporaryMessage(e.target, '✓ Copied!');
+                }).catch(() => {
+                    fallbackCopyToClipboard(textToCopy);
+                });
+            } else {
+                fallbackCopyToClipboard(textToCopy);
+            }
+        }
+    });
+}
+
+function fallbackCopyToClipboard(text) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    textArea.style.top = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    
+    try {
+        document.execCommand('copy');
+        console.log('Copied to clipboard successfully');
+        showTemporaryMessage(document.querySelector('.copy-skill-btn'), '✓ Copied!');
+    } catch (err) {
+        console.error('Failed to copy to clipboard');
+        showTemporaryMessage(document.querySelector('.copy-skill-btn'), '❌ Copy failed');
+    }
+    
+    document.body.removeChild(textArea);
+}
+
+function showTemporaryMessage(element, message) {
+    const originalText = element.textContent;
+    element.textContent = message;
+    element.disabled = true;
+    
+    setTimeout(() => {
+        element.textContent = originalText;
+        element.disabled = false;
+    }, 2000);
+}
+
+function shareOnWhatsApp() {
+    const message = `🌾 I'm transforming my traditional skills into professional opportunities with NAVIGATE.AI! 
+
+Join me in discovering your potential: ${window.location.origin}
+
+#NAVIGATE.AI #RuralDevelopment #CareerGrowth`;
+    
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+}
+
+// Enhanced skill card rendering
+function renderEnhancedSkillCard(skill) {
+    return `
+        <div class="skill-card enhanced-skill-card" data-skill-id="${skill.id}">
+            <div class="skill-content">
+                <div class="skill-header">
+                    <div class="skill-meta">
+                        <span class="language-badge">${skill.original_language.toUpperCase()}</span>
+                        <span class="category-badge">${skill.category}</span>
+                        <span class="date-badge">${new Date(skill.created_at).toLocaleDateString()}</span>
+                    </div>
+                    <div class="skill-actions-menu">
+                        <button class="btn btn-ghost btn-sm" onclick="toggleSkillMenu(${skill.id})">⋮</button>
+                        <div class="skill-menu d-none" id="skill-menu-${skill.id}">
+                            <button class="menu-item view-skill-btn" data-skill-id="${skill.id}">👁️ View Details</button>
+                            <button class="menu-item copy-skill-btn" data-text="${skill.translated_skill}">📋 Copy</button>
+                            <button class="menu-item delete-skill-btn" data-skill-id="${skill.id}">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-original">"${skill.original_text}"</div>
+                <div class="skill-translated">${skill.translated_skill}</div>
+                
+                <div class="skill-confidence">
+                    <span>Confidence:</span>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width: ${skill.confidence_score * 100}%"></div>
+                    </div>
+                    <span>${Math.round(skill.confidence_score * 100)}%</span>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function toggleSkillMenu(skillId) {
+    const menu = document.getElementById(`skill-menu-${skillId}`);
+    if (menu) {
+        menu.classList.toggle('d-none');
+        
+        // Close other menus
+        document.querySelectorAll('.skill-menu').forEach(otherMenu => {
+            if (otherMenu.id !== `skill-menu-${skillId}`) {
+                otherMenu.classList.add('d-none');
+            }
+        });
+    }
+}
+
+// Close menus when clicking outside
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.skill-actions-menu')) {
+        document.querySelectorAll('.skill-menu').forEach(menu => {
+            menu.classList.add('d-none');
+        });
+    }
+});
+</script>
+{% endblock %}

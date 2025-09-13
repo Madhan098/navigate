@@ -1,0 +1,225 @@
+{
+  "supported_languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "native_name": "English",
+      "direction": "ltr",
+      "voice_recognition": {
+        "supported": true,
+        "locale": "en-US",
+        "alternatives": ["en-GB", "en-IN"]
+      },
+      "translation": {
+        "supported": true,
+        "google_translate_code": "en"
+      }
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "native_name": "हिंदी",
+      "direction": "ltr",
+      "voice_recognition": {
+        "supported": true,
+        "locale": "hi-IN",
+        "alternatives": []
+      },
+      "translation": {
+        "supported": true,
+        "google_translate_code": "hi"
+      }
+    },
+    {
+      "code": "te",
+      "name": "Telugu", 
+      "native_name": "తెలుగు",
+      "direction": "ltr",
+      "voice_recognition": {
+        "supported": true,
+        "locale": "te-IN",
+        "alternatives": []
+      },
+      "translation": {
+        "supported": true,
+        "google_translate_code": "te"
+      }
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "native_name": "தமிழ்",
+      "direction": "ltr", 
+      "voice_recognition": {
+        "supported": true,
+        "locale": "ta-IN",
+        "alternatives": []
+      },
+      "translation": {
+        "supported": true,
+        "google_translate_code": "ta"
+      }
+    }
+  ],
+  "skill_categories": {
+    "agriculture": {
+      "name": "Agriculture",
+      "keywords": [
+        "farming", "crops", "irrigation", "harvest", "fertilizer", "pesticide",
+        "खेती", "कृषि", "फसल", "सिंचाई", "खाद", "बीज",
+        "వ్యవసాయం", "పంట", "నీరందించడం", "కోత", "ఎరువులు",
+        "விவசாயம்", "பயிர்", "பாசனம்", "அறுவடை", "உரம்"
+      ],
+      "translations": {
+        "en": "Agricultural Operations",
+        "hi": "कृषि संचालन", 
+        "te": "వ్యవసాయ కార్యకలాపాలు",
+        "ta": "விவசாய நடவடிக்கைகள்"
+      }
+    },
+    "animal_husbandry": {
+      "name": "Animal Husbandry",
+      "keywords": [
+        "cattle", "dairy", "livestock", "milk", "cow", "buffalo", "goat",
+        "पशुपालन", "गाय", "भैंस", "दूध", "पशु", "बकरी",
+        "పశుపాలన", "ఆవు", "గేదె", "పాలు", "మేక", "పశువులు",
+        "கால்நடை", "பசு", "எருமை", "பால்", "ஆடு", "மாடு"
+      ],
+      "translations": {
+        "en": "Livestock Management", 
+        "hi": "पशुधन प्रबंधन",
+        "te": "పశువుల నిర్వహణ",
+        "ta": "கால்நடை மேலாண்மை"
+      }
+    },
+    "handicrafts": {
+      "name": "Handicrafts",
+      "keywords": [
+        "craft", "art", "pottery", "weaving", "embroidery", "woodwork",
+        "हस्तशिल्प", "कला", "मिट्टी", "बुनाई", "कढ़ाई", "लकड़ी",
+        "చేతిపని", "కళలు", "మట్టిపని", "నేత", "కస్చేత", "చెక్కపని",
+        "கைவினைப்பொருள்", "கலை", "மண்பாண்டம்", "நெசவு", "பூவேலை"
+      ],
+      "translations": {
+        "en": "Artisan Product Development",
+        "hi": "शिल्पकार उत्पाद विकास",
+        "te": "కళాకారుల ఉత్పత్తి అభివృద్ధి", 
+        "ta": "கைவினைஞர் தயாரிப்பு மேம்பாடு"
+      }
+    },
+    "sales": {
+      "name": "Sales & Marketing",
+      "keywords": [
+        "selling", "market", "business", "shop", "customer", "trade",
+        "बिक्री", "बाजार", "व्यापार", "दुकान", "ग्राहक", "व्यवसाय",
+        "అమ్మకాలు", "మార్కెట్", "వ్యాపారం", "దుకాణం", "కస్టమర్",
+        "விற்பனை", "சந்தை", "வணிகம்", "கடை", "வாடிக்கையாளர்"
+      ],
+      "translations": {
+        "en": "Customer Relationship Management",
+        "hi": "ग्राहक संबंध प्रबंधन",
+        "te": "కస్టమర్ రిలేషన్ మేనేజ్మెంట్",
+        "ta": "வாடிக்கையாளர் உறவு மேலாண்மை"
+      }
+    },
+    "construction": {
+      "name": "Construction",
+      "keywords": [
+        "building", "construction", "labor", "cement", "brick", "house",
+        "निर्माण", "मजदूरी", "सीमेंट", "ईंट", "मकान", "घर",
+        "నిర్మాణం", "లేబర్", "సిమెంట్", "ఇటుక", "ఇల్లు", "భవనం",
+        "கட்டுமானம்", "வேலை", "சிமென்ట்", "செங்கல்", "வீடு"
+      ],
+      "translations": {
+        "en": "Construction Project Management",
+        "hi": "निर्माण परियोजना प्रबंधन",
+        "te": "నిర్మాణ ప్రాజెక్ట్ మేనేజ్మెంట్",
+        "ta": "கட்டுமான திட்ட மேலாண்மை"
+      }
+    },
+    "food_processing": {
+      "name": "Food Processing",
+      "keywords": [
+        "cooking", "food", "kitchen", "recipe", "spices", "preparation",
+        "खाना", "रसोई", "पकाना", "मसाला", "खाद्य", "भोजन",
+        "వంట", "ఆహారం", "వంటగది", "రెసిపీ", "మసాలా", "తయారీ",
+        "சமையல்", "உணவு", "சமையலறை", "செய்முறை", "மசாலா"
+      ],
+      "translations": {
+        "en": "Food Production & Quality Management",
+        "hi": "खाद्य उत्पादन और गुणवत्ता प्रबंधन",
+        "te": "ఆహార ఉత్పత్తి మరియు నాణ్యత నిర్వహణ",
+        "ta": "உணவு உற்பத்தி மற்றும் தர மேலாண்மை"
+      }
+    },
+    "textile": {
+      "name": "Textile",
+      "keywords": [
+        "cloth", "fabric", "sewing", "tailoring", "cotton", "silk",
+        "कपड़ा", "वस्त्र", "सिलाई", "दर्जी", "कपास", "रेशम",
+        "వస్త్రం", "బట్ట", "కుట్టు", "టైలర్", "కాటన్", "పట్టు",
+        "துணி", "ஆடை", "தைக்க", "சரிம", "பருத்தி", "பட்டு"
+      ],
+      "translations": {
+        "en": "Textile Production & Design",
+        "hi": "वस्त्र उत्पादन और डिजाइन",
+        "te": "వస్త్ర ఉత్పత్తి మరియు డిజైన్",
+        "ta": "துணி உற்பத்தி மற்றும் வடிவமைப்பு"
+      }
+    }
+  },
+  "common_phrases": {
+    "skill_recording": {
+      "en": [
+        "I work in farming",
+        "I take care of cattle", 
+        "I make handicrafts",
+        "I sell vegetables",
+        "I help in construction"
+      ],
+      "hi": [
+        "मैं खेती करता हूं",
+        "मैं गायों का दूध निकालता हूं",
+        "मैं हस्तशिल्प बनाता हूं", 
+        "मैं सब्जी बेचता हूं",
+        "मैं निर्माण में मदद करता हूं"
+      ],
+      "te": [
+        "నేను వ్యవసాయం చేస్తాను",
+        "నేను పశువుల సంరక్షణ చేస్తాను",
+        "నేను చేతిపనులు చేస్তాను",
+        "నేను కూరగాయలు అమ్ముతాను",
+        "నేను నిర్మాణంలో సహాయం చేస్తాను"
+      ],
+      "ta": [
+        "நான் விவசாயம் செய்கிறேன்",
+        "நான் கால்நடைகளை பராமரிக்கிறேன்",
+        "நான் கைவினைப்பொருட்கள் செய்கிறேன்",
+        "நான் காய்கறிகள் விற்கிறேன்",
+        "நான் கட்டுமானத்தில் உதவுகிறேன்"
+      ]
+    }
+  },
+  "ui_translations": {
+    "voice_prompts": {
+      "start_recording": {
+        "en": "Click to start recording",
+        "hi": "रिकॉर्डिंग शुरू करने के लिए क्लिक करें",
+        "te": "రికార్డింగ్ ప్రారంభించడానికి క్లిక్ చేయండి",
+        "ta": "பதிவைத் தொடங்க கிளிக் செய்யவும்"
+      },
+      "listening": {
+        "en": "Listening... Speak now!",
+        "hi": "सुन रहा हूं... अब बोलें!",
+        "te": "వింటున్నాను... ఇప్పుడు మాట్లాడండి!",
+        "ta": "கேட்டுக்கொண்டிருக்கிறேன்... இப்போது பேசுங்கள்!"
+      },
+      "processing": {
+        "en": "Processing your skills...",
+        "hi": "आपके कौशल प्रोसेस कर रहे हैं...",
+        "te": "మీ నైపుణ్యాలను ప్రాసెస్ చేస్తున్నాం...",
+        "ta": "உங்கள் திறன்களைச் செயலாக்குகிறோம்..."
+      }
+    }
+  }
+}

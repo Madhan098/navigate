@@ -1,0 +1,508 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to NAVIGATE.AI - Get Started{% endblock %}
+
+{% block body_class %}onboarding-page{% endblock %}
+
+{% block content %}
+<div class="onboarding-container">
+    <!-- Welcome Section -->
+    <section class="welcome-section text-center py-5">
+        <div class="welcome-content fade-in">
+            <div class="logo-large mb-4">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="NAVIGATE.AI Logo" class="logo-large-image">
+            </div>
+            <h1 class="welcome-title" data-translate="onboarding.welcome">
+                Welcome to NAVIGATE.AI
+            </h1>
+            <p class="welcome-subtitle text-muted mb-4" data-translate="onboarding.subtitle">
+                Transform your traditional skills into professional opportunities
+            </p>
+            
+            <!-- Language Selection -->
+            <div class="language-selection mb-4">
+                <h3 data-translate="onboarding.selectLanguage">Select your preferred language</h3>
+                <div id="onboarding-language-selector" class="language-selector justify-content-center">
+                    <!-- Language buttons will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Forms -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="flex justify-center">
+                <div style="max-width: 600px; width: 100%;">
+                    <!-- Auth Toggle -->
+                    <div class="auth-toggle">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline btn-lg auth-tab-btn active" data-tab="login">
+                                <span data-translate="auth.login">Login</span>
+                            </button>
+                            <button type="button" class="btn btn-outline btn-lg auth-tab-btn" data-tab="register">
+                                <span data-translate="auth.register">Register</span>
+                            </button>
+                        </div>
+                    </div>
+
+                <!-- Login Form -->
+                    <div class="auth-form-container" id="login-container">
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="login-form" method="POST" action="{{ url_for('auth.login') }}">
+                                    <div class="form-group">
+                                        <label class="form-label" data-translate="auth.username">Username</label>
+                                        <input type="text" name="username" class="form-input" required 
+                                               data-translate="auth.username" placeholder="Username">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label" data-translate="auth.password">Password</label>
+                                        <input type="password" name="password" class="form-input" required 
+                                               data-translate="auth.password" placeholder="Password">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Language</label>
+                                        <select name="language" class="form-select">
+                                            <option value="en">English</option>
+                                            <option value="hi">हिंदी (Hindi)</option>
+                                            <option value="te">తెలుగు (Telugu)</option>
+                                            <option value="ta">தமிழ் (Tamil)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" data-translate="auth.login">
+                                        Login
+                                    </button>
+                                    
+                                    <div class="text-center mt-6">
+                                        <a href="#" class="text-gray-500" data-translate="auth.forgotPassword">
+                                            Forgot Password?
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div class="auth-form-container" id="register-container" style="display: none;">
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="register-form" method="POST" action="{{ url_for('auth.register') }}">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" data-translate="auth.username">Username</label>
+                                            <input type="text" name="username" class="form-input" required 
+                                                   data-translate="auth.username" placeholder="Username">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label" data-translate="auth.email">Email</label>
+                                            <input type="email" name="email" class="form-input" required 
+                                                   data-translate="auth.email" placeholder="Email">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" data-translate="auth.password">Password</label>
+                                            <input type="password" name="password" class="form-input" required 
+                                                   data-translate="auth.password" placeholder="Password">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label" data-translate="auth.confirmPassword">Confirm Password</label>
+                                            <input type="password" name="confirm_password" class="form-input" required 
+                                                   data-translate="auth.confirmPassword" placeholder="Confirm Password">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Preferred Language</label>
+                                            <select name="language" class="form-select">
+                                                <option value="en">English</option>
+                                                <option value="hi">हिंदी (Hindi)</option>
+                                                <option value="te">తెలుగు (Telugu)</option>
+                                                <option value="ta">தமिழ் (Tamil)</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label" data-translate="onboarding.location">Your location (optional)</label>
+                                            <input type="text" name="location" class="form-input" 
+                                                   data-translate="onboarding.location" placeholder="City, State">
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" data-translate="auth.register">
+                                        Register
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Test Section -->
+    <section class="voice-test-section">
+        <div class="container">
+            <div class="flex justify-center">
+                <div style="max-width: 600px; width: 100%;">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h3 data-translate="onboarding.voiceTest">Test your voice recording</h3>
+                            <p class="text-gray-600 mb-6">
+                                Try recording a sample to ensure your microphone works properly
+                            </p>
+                            
+                            <div class="voice-test-container">
+                                <button id="test-voice-btn" class="btn-voice">
+                                    🎤
+                                </button>
+                                <div class="voice-test-status mt-6">
+                                    <span id="voice-test-status">Click to test your microphone</span>
+                                </div>
+                                
+                                <div id="voice-test-result" class="voice-test-result mt-6" style="display: none;">
+                                    <div class="alert alert-success">
+                                        ✓ Microphone test successful! You're ready to get started.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="voice-tips mt-8">
+                                <h5 data-translate="voice.tips">💡 Tips for better recognition:</h5>
+                                <ul class="text-gray-600">
+                                    <li data-translate="voice.tipsClear">Speak clearly and at normal pace</li>
+                                    <li data-translate="voice.tipsQuiet">Ensure quiet environment</li>
+                                    <li data-translate="voice.tipsDistance">Hold device 6-12 inches from mouth</li>
+                                    <li data-translate="voice.tipsPermission">Allow microphone permissions when prompted</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Getting Started Guide -->
+    <section class="guide-section">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2>How NAVIGATE.AI Works</h2>
+                <p class="text-gray-600">Simple steps to transform your skills</p>
+            </div>
+            
+            <div class="grid grid-cols-md-3 gap-8">
+                <div class="guide-step text-center">
+                    <div class="guide-icon">🎤</div>
+                    <h4>1. Record Your Skills</h4>
+                    <p>
+                        Speak about your traditional skills in your native language using voice recording.
+                    </p>
+                </div>
+                
+                <div class="guide-step text-center">
+                    <div class="guide-icon">🔄</div>
+                    <h4>2. AI Translation</h4>
+                    <p>
+                        Our AI translates your skills into professional corporate language that employers understand.
+                    </p>
+                </div>
+                
+                <div class="guide-step text-center">
+                    <div class="guide-icon">🎯</div>
+                    <h4>3. Get Matched</h4>
+                    <p>
+                        Receive personalized internship recommendations from the PM Internship Scheme.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.onboarding-container {
+    min-height: calc(100vh - 8rem);
+}
+
+.welcome-section {
+    background: linear-gradient(135deg, var(--gray-50) 0%, var(--info-light) 100%);
+    padding: var(--space-16) 0;
+}
+
+.logo-large {
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: var(--space-6);
+}
+
+.logo-large-image {
+    height: 6rem;
+    width: auto;
+    object-fit: contain;
+}
+
+.welcome-title {
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: var(--space-4);
+}
+
+.welcome-subtitle {
+    font-size: var(--text-xl);
+    color: var(--gray-600);
+    margin-bottom: var(--space-8);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.language-selection {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-md);
+    margin: var(--space-8) auto;
+    max-width: 600px;
+    border: 1px solid var(--gray-200);
+}
+
+.auth-section {
+    padding: var(--space-12) 0;
+}
+
+.auth-toggle {
+    max-width: 400px;
+    margin: 0 auto var(--space-8) auto;
+}
+
+.auth-tab-btn {
+    flex: 1;
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    background: var(--white);
+}
+
+.auth-tab-btn.active {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+.auth-form-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.voice-test-section {
+    background: var(--gray-50);
+    padding: var(--space-12) 0;
+}
+
+.voice-test-container {
+    padding: var(--space-8);
+}
+
+.voice-test-status {
+    color: var(--gray-600);
+    font-size: var(--text-base);
+}
+
+.voice-tips {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.voice-tips ul {
+    list-style-position: inside;
+    text-align: left;
+}
+
+.guide-section {
+    padding: var(--space-16) 0;
+    background: var(--white);
+}
+
+.guide-step {
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-slow);
+    height: 100%;
+}
+
+.guide-step:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.guide-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-4);
+}
+
+.guide-step h4 {
+    color: var(--gray-900);
+    margin-bottom: var(--space-3);
+}
+
+.guide-step p {
+    color: var(--gray-600);
+}
+
+@media (max-width: 768px) {
+    .logo-large {
+        font-size: 3rem;
+    }
+    
+    .welcome-title {
+        font-size: var(--text-3xl);
+    }
+    
+    .welcome-subtitle {
+        font-size: var(--text-lg);
+    }
+    
+    .language-selection {
+        margin: var(--space-4);
+        padding: var(--space-6);
+    }
+    
+    .welcome-section {
+        padding: var(--space-12) 0;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize language selector
+    initializeLanguageSelector();
+    
+    // Set up auth form switching
+    setupAuthToggle();
+    
+    // Set up voice test
+    setupVoiceTest();
+    
+    // Form validation
+    setupFormValidation();
+});
+
+function initializeLanguageSelector() {
+    if (window.LanguageHandler) {
+        const languageHandler = new LanguageHandler();
+        languageHandler.createLanguageSelector('#onboarding-language-selector');
+        
+        // Sync language selectors in forms
+        document.addEventListener('languageChange', (e) => {
+            const formSelects = document.querySelectorAll('select[name="language"]');
+            formSelects.forEach(select => {
+                select.value = e.detail.language;
+            });
+        });
+    }
+}
+
+function setupAuthToggle() {
+    const tabButtons = document.querySelectorAll('.auth-tab-btn');
+    const loginContainer = document.getElementById('login-container');
+    const registerContainer = document.getElementById('register-container');
+    
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const tab = button.dataset.tab;
+            
+            // Update active button
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            // Show/hide forms
+            if (tab === 'login') {
+                loginContainer.style.display = 'block';
+                registerContainer.style.display = 'none';
+            } else {
+                loginContainer.style.display = 'none';
+                registerContainer.style.display = 'block';
+            }
+        });
+    });
+}
+
+function setupVoiceTest() {
+    const testBtn = document.getElementById('test-voice-btn');
+    const statusElement = document.getElementById('voice-test-status');
+    const resultElement = document.getElementById('voice-test-result');
+    
+    if (testBtn && window.VoiceRecorder) {
+        const voiceRecorder = new VoiceRecorder({
+            onStart: () => {
+                testBtn.classList.add('recording');
+                statusElement.textContent = 'Listening... Say something!';
+            },
+            onResult: (transcript) => {
+                if (transcript.trim()) {
+                    resultElement.style.display = 'block';
+                    statusElement.textContent = 'Great! Your microphone is working.';
+                } else {
+                    statusElement.textContent = 'No speech detected. Try again.';
+                }
+            },
+            onError: (error) => {
+                statusElement.textContent = 'Microphone test failed: ' + error;
+                statusElement.className = 'text-error';
+            },
+            onStop: () => {
+                testBtn.classList.remove('recording');
+            }
+        });
+        
+        testBtn.addEventListener('click', () => {
+            if (voiceRecorder.isRecording) {
+                voiceRecorder.stopRecording();
+            } else {
+                voiceRecorder.startRecording();
+            }
+        });
+    }
+}
+
+function setupFormValidation() {
+    const registerForm = document.getElementById('register-form');
+    
+    if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+            const password = registerForm.querySelector('input[name="password"]').value;
+            const confirmPassword = registerForm.querySelector('input[name="confirm_password"]').value;
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+                return false;
+            }
+            
+            if (password.length < 6) {
+                e.preventDefault();
+                alert('Password must be at least 6 characters long!');
+                return false;
+            }
+        });
+    }
+}
+</script>
+{% endblock %}

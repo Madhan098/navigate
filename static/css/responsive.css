@@ -1,0 +1,550 @@
+/* NAVIGATE.AI - Professional Responsive Design 2025 */
+
+/* Mobile First Approach - Base styles are mobile */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
+  
+  .grid-cols-sm-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .page-title {
+    font-size: var(--text-5xl);
+  }
+  
+  .btn-voice {
+    width: 6rem;
+    height: 6rem;
+  }
+  
+  .modal {
+    max-width: 540px;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+    padding: 0 var(--space-6);
+  }
+  
+  .header-content {
+    padding: 0 var(--space-8);
+  }
+  
+  .grid-cols-md-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid-cols-md-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .nav {
+    gap: var(--space-8);
+  }
+  
+  .main {
+    padding: var(--space-12) 0;
+  }
+  
+  .card-body {
+    padding: var(--space-8);
+  }
+  
+  .language-selector {
+    justify-content: center;
+  }
+  
+  .skill-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  
+  .internship-details {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .compatibility-score {
+    width: 5rem;
+    height: 5rem;
+    font-size: var(--text-xl);
+  }
+  
+  /* Form layouts */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+  
+  .form-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+  
+  .grid-cols-lg-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid-cols-lg-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .grid-cols-lg-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .logo {
+    font-size: var(--text-2xl);
+  }
+  
+  .btn-voice {
+    width: 7rem;
+    height: 7rem;
+    font-size: var(--text-3xl);
+  }
+  
+  .main {
+    padding: var(--space-16) 0;
+  }
+  
+  /* Dashboard layout */
+  .dashboard-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+  
+  .dashboard-sidebar {
+    position: sticky;
+    top: calc(4rem + var(--space-6));
+  }
+  
+  .internship-details {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  /* Enhanced hover effects for desktop */
+  .card:hover {
+    transform: translateY(-2px);
+  }
+  
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  
+  .skill-card:hover,
+  .internship-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+  
+  .grid-cols-xl-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .grid-cols-xl-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .grid-cols-xl-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+  .page-header {
+    margin-bottom: var(--space-16);
+  }
+  
+  .page-title {
+    font-size: 4rem;
+    line-height: 1.1;
+  }
+  
+  .page-subtitle {
+    font-size: var(--text-2xl);
+  }
+  
+  .dashboard-layout {
+    grid-template-columns: 350px 1fr 280px;
+  }
+  
+  .three-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: var(--space-10);
+  }
+}
+
+/* Extra extra large devices (1400px and up) */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px;
+  }
+  
+  .grid-cols-2xl-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+  .grid-cols-2xl-6 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  .dashboard-layout {
+    grid-template-columns: 380px 1fr 320px;
+  }
+}
+
+/* Mobile menu handling */
+@media (max-width: 767px) {
+  .nav {
+    position: fixed;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    padding: var(--space-4);
+    flex-direction: column;
+    gap: var(--space-2);
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+    z-index: 40;
+  }
+  
+  .nav.open {
+    transform: translateY(0);
+  }
+  
+  .nav-link {
+    width: 100%;
+    text-align: center;
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .mobile-menu-button {
+    display: block;
+    background: none;
+    border: none;
+    padding: var(--space-2);
+    cursor: pointer;
+  }
+  
+  .mobile-menu-button svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-button {
+    display: none;
+  }
+}
+
+/* Landscape phone adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .btn-voice {
+    width: 4rem;
+    height: 4rem;
+    font-size: var(--text-lg);
+  }
+  
+  .main {
+    padding: var(--space-6) 0;
+  }
+  
+  .modal {
+    max-height: 80vh;
+  }
+  
+  .page-title {
+    font-size: var(--text-3xl);
+  }
+  
+  .page-subtitle {
+    font-size: var(--text-lg);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .logo-icon {
+    filter: contrast(1.1) brightness(1.05);
+  }
+  
+  .btn-voice {
+    filter: contrast(1.05);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .spinner {
+    animation: none !important;
+  }
+  
+  .btn:hover,
+  .card:hover,
+  .skill-card:hover,
+  .internship-card:hover {
+    transform: none !important;
+  }
+  
+  .fade-in,
+  .slide-in {
+    animation: none !important;
+  }
+  
+  .btn-voice.recording {
+    animation: none !important;
+  }
+  
+  .btn-voice.recording::before {
+    animation: none !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --white: #0f172a;
+    --gray-50: #1e293b;
+    --gray-100: #334155;
+    --gray-200: #475569;
+    --gray-300: #64748b;
+    --gray-400: #94a3b8;
+    --gray-500: #cbd5e1;
+    --gray-600: #e2e8f0;
+    --gray-700: #f1f5f9;
+    --gray-800: #f8fafc;
+    --gray-900: #ffffff;
+  }
+  
+  .header {
+    background: var(--gray-50);
+    border-color: var(--gray-200);
+  }
+  
+  .footer {
+    background: var(--gray-800);
+  }
+  
+  .card {
+    background: var(--gray-50);
+    border-color: var(--gray-200);
+  }
+  
+  .form-input,
+  .form-textarea,
+  .form-select {
+    background-color: var(--gray-50);
+    border-color: var(--gray-200);
+  }
+  
+  .modal {
+    background: var(--gray-50);
+  }
+  
+  .nav {
+    background: var(--gray-50);
+    border-color: var(--gray-200);
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects on touch devices */
+  .btn:hover,
+  .card:hover,
+  .nav-link:hover,
+  .skill-card:hover,
+  .internship-card:hover {
+    transform: none;
+  }
+  
+  /* Increase touch targets */
+  .btn,
+  .language-btn,
+  .nav-link,
+  .tab-button {
+    min-height: 3rem;
+  }
+  
+  .btn-sm {
+    min-height: 2.5rem;
+  }
+  
+  .btn-voice {
+    width: 6rem;
+    height: 6rem;
+  }
+  
+  /* Better spacing for touch */
+  .language-selector {
+    gap: var(--space-4);
+  }
+  
+  .nav {
+    gap: var(--space-4);
+  }
+  
+  /* Larger form inputs */
+  .form-input,
+  .form-textarea,
+  .form-select {
+    min-height: 3rem;
+    padding: var(--space-4);
+  }
+}
+
+/* Foldable device support */
+@media (spanning: single-fold-vertical) {
+  .dashboard-layout,
+  .three-column-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(auto, minmax(0, 1fr));
+  }
+  
+  .main {
+    padding: var(--space-6);
+  }
+}
+
+@media (spanning: single-fold-horizontal) {
+  .main {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    min-height: calc(100vh - 8rem);
+    padding: var(--space-4);
+  }
+  
+  .page-header {
+    margin-bottom: var(--space-6);
+  }
+}
+
+/* Container queries for component-level responsiveness */
+@container (min-width: 400px) {
+  .skill-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-4);
+  }
+}
+
+@container (min-width: 600px) {
+  .internship-details {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Print styles */
+@media print {
+  * {
+    color: black !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+  
+  .header,
+  .footer,
+  .nav,
+  .btn,
+  .modal-overlay,
+  .mobile-menu-button {
+    display: none !important;
+  }
+  
+  .main {
+    padding: 0 !important;
+  }
+  
+  .card {
+    border: 1px solid #ddd !important;
+    break-inside: avoid;
+    margin-bottom: var(--space-4) !important;
+  }
+  
+  .page-title {
+    font-size: var(--text-2xl) !important;
+  }
+  
+  .page-break {
+    page-break-before: always;
+  }
+  
+  .no-break {
+    break-inside: avoid;
+  }
+  
+  .skill-card,
+  .internship-card {
+    break-inside: avoid;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-blue: #0044aa;
+    --gray-300: #999999;
+    --gray-400: #777777;
+    --gray-500: #555555;
+  }
+  
+  .btn-outline {
+    border-width: 2px;
+  }
+  
+  .form-input:focus,
+  .form-textarea:focus,
+  .form-select:focus {
+    border-width: 2px;
+  }
+}
+
+/* Forced colors mode (Windows high contrast) */
+@media (forced-colors: active) {
+  .btn {
+    border: 1px solid ButtonText;
+  }
+  
+  .card {
+    border: 1px solid CanvasText;
+  }
+  
+  .form-input,
+  .form-textarea,
+  .form-select {
+    border: 1px solid ButtonText;
+  }
+}
